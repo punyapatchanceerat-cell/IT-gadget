@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Gadget & Fun Hub — Christmas Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ฟังก์ชันที่ 1: Modal รับชื่อผู้ใช้งานเมื่อเปิดเว็บ -->
+    <div id="welcomeModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-badge">🎄 MERRY CHRISTMAS PORTAL</div>
+            <h2>🎅 ยินดีต้อนรับสู่ IT Gadget & Fun Hub</h2>
+            <p>กรุณาระบุชื่อของคุณเพื่อเริ่มต้นใช้งานระบบต้อนรับเทศกาลคริสต์มาส</p>
+            <input type="text" id="userName" placeholder="กรอกชื่อของคุณ เช่น สมชาย...">
+            <p id="loginError" class="error-text"></p>
+            <button type="button" id="loginBtn" class="btn-primary btn-full">เข้าสู่ระบบ</button>
+        </div>
+    </div>
+
+    <!-- แถบเมนูด้านบน (Navbar) พร้อมแถบเมนูแนวนอนเรียงจากซ้ายไปขวา -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">🎄</div>
+            <div>
+                <h1>IT Gadget & Fun Hub</h1>
+                <span id="welcomeText" class="welcome-badge">ยินดีต้อนรับ ผู้เยี่ยมชม</span>
+            </div>
+        </div>
+
+        <!-- แถบเมนูแนวนอนเรียงจากซ้ายไปขวา -->
+        <nav class="top-nav-bar" aria-label="เมนูหลัก">
+            <a href="#shopSection" class="nav-link">🎁 ร้านค้า</a>
+            <a href="#gameSection" class="nav-link">🎮 มินิเกม</a>
+            <a href="#surveySection" class="nav-link">📋 แบบสอบถาม</a>
+            <a href="#notesSection" class="nav-link">📝 สมุดบันทึก</a>
+        </nav>
+
+        <div class="nav-controls">
+            <!-- ฟังก์ชันที่ 5: นาฬิกาดิจิทัล -->
+            <div id="digitalClock" class="clock-box">00:00:00</div>
+            <!-- ฟังก์ชันที่ 1: ปุ่มสลับธีม -->
+            <button type="button" id="themeToggleBtn" class="btn-outline">❄️ สลับธีม</button>
+        </div>
+    </header>
+
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="container">
+
+        <!-- ฟังก์ชันที่ 2: ระบบหน้าร้านขายสินค้าไอที & ตะกร้าสินค้า (6 ชิ้น) -->
+        <section id="shopSection" class="card section-shop">
+            <div class="section-header">
+                <h2>🎁 1. ร้านค้าสินค้าไอทีเทศกาลคริสต์มาส (6 รายการ)</h2>
+                <span class="section-tag">HOLIDAY GEAR</span>
+            </div>
+            <div class="shop-layout">
+                <div id="productList" class="product-grid"></div>
+
+                <aside class="cart-box">
+                    <div class="cart-header">
+                        <h3>🎄 ตะกร้าของขวัญของคุณ</h3>
+                    </div>
+                    <ul id="cart" class="cart-list">
+                        <li class="empty-cart-msg">ยังไม่มีสินค้าในตะกร้า</li>
+                    </ul>
+                    <div class="cart-total">
+                        <span>ราคารวมสุทธิ</span>
+                        <strong><span id="totalPrice">0</span> บาท</strong>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ฟังก์ชันที่ 3: โซนมินิเกมทดสอบอุปกรณ์ 5 เกม (มีแพ้/ชนะทุกเกม) -->
+        <section id="gameSection" class="card section-game">
+            <div class="section-header">
+                <h2>🎮 2. โซนทดสอบอุปกรณ์ไอทีสร้างสรรค์ (5 มินิเกม)</h2>
+                <span class="section-tag">WIN OR LOSE</span>
+            </div>
+
+            <div class="game-tabs" id="gameTabs">
+                <button type="button" class="tab-btn active" data-game="clicker">🖱️ 1. ยิงกล่องของขวัญ</button>
+                <button type="button" class="tab-btn" data-game="keyboard">⌨️ 2. รัวสเปซบาร์สู้แรงดัน</button>
+                <button type="button" class="tab-btn" data-game="music">🎵 3. โน้ตเพลงคริสต์มาส</button>
+                <button type="button" class="tab-btn" data-game="glide">🖥️ 4. กวาดหิมะเก็บดาว</button>
+                <button type="button" class="tab-btn" data-game="memory">🔔 5. จำลำดับเสียงและปุ่ม</button>
+            </div>
+
+            <div class="game-hud-bar">
+                <div class="hud-pill">🎯 เป้าหมาย: <strong id="goalText">คลิกให้ครบ 15 ครั้ง</strong></div>
+                <div class="hud-pill">❤️ พลาดได้: <strong id="livesText">3</strong> ครั้ง</div>
+                <div class="hud-pill">🏆 คะแนน: <strong id="clickScore">0</strong></div>
+                <button type="button" id="startGameBtn" class="btn-primary">▶ เริ่มทดสอบ</button>
+            </div>
+
+            <!-- สนามเล่นเกม (แสดงทีละเกม ไม่ซ้อนกัน) -->
+            <div id="gameArena" class="game-arena">
+                <!-- เกมที่ 1: ยิงกล่องของขวัญ (เมาส์ - พลาดคลิกนอกปุ่มในสนามจะเสียชีวิต) -->
+                <div id="clickerGameBox" class="mini-panel">
+                    <p class="panel-desc">คลิกกล่องของขวัญให้ครบ 15 ครั้ง (คลิกพลาดในสนามเกิน 3 ครั้ง = แพ้!)</p>
+                    <button type="button" id="targetBtn" class="target-btn" disabled>🎁 คลิกเลย!</button>
+                </div>
+
+                <!-- เกมที่ 2: รัวสเปซบาร์สู้แรงดัน (มีแรงดันถอยหลัง ถ้าดันไม่ไหวตกถึง 0 หลังเริ่มจะแพ้) -->
+                <div id="keyGameBox" class="mini-panel hidden">
+                    <p class="panel-desc">กด <strong>SPACEBAR</strong> รัวๆ สู้แรงดันลมหนาวให้ถึง 100% (ระวัง! แรงดันจะดันถอยหลังตลอดเวลา)</p>
+                    <div class="sleigh-track">
+                        <div id="sleighBar" class="sleigh-fill"></div>
+                        <span id="sleighEmoji" class="sleigh-icon">🛷</span>
+                    </div>
+                    <div id="keyPressCount" class="big-counter">แรงดันปัจจุบัน: 25%</div>
+                </div>
+
+                <!-- เกมที่ 3: โน้ตเพลงคริสต์มาส (Jingle Bells เรียงเป็นเพลงให้กดตาม) -->
+                <div id="musicGameBox" class="mini-panel hidden">
+                    <p id="musicPrompt" class="panel-desc">กด "เริ่มทดสอบ" เพื่อเล่นโน้ตเพลง Jingle Bells ให้ครบตามลำดับ</p>
+                    <div id="musicSheetBar" class="music-sheet">รอเริ่มเพลง...</div>
+                    <div class="music-notes-row" id="musicNotesRow">
+                        <button type="button" class="note-btn" data-note="E5" disabled>🎵 E5 (มี)</button>
+                        <button type="button" class="note-btn" data-note="G5" disabled>🎶 G5 (ซอล)</button>
+                        <button type="button" class="note-btn" data-note="C5" disabled>🎼 C5 (โด)</button>
+                        <button type="button" class="note-btn" data-note="D5" disabled>🎹 D5 (เร)</button>
+                        <button type="button" class="note-btn" data-note="F5" disabled>🔔 F5 (ฟา)</button>
+                    </div>
+                </div>
+
+                <!-- เกมที่ 4: กวาดหิมะเก็บดาว (แผ่นรองเมาส์ - มีทุ่นระเบิดหิมะสีแดงห้ามโดน) -->
+                <div id="glideGameBox" class="mini-panel hidden">
+                    <p class="panel-desc">กวาดเมาส์เก็บดาวทองคำให้ครบ 12 ดวง และห้ามเมาส์โดนทุ่นหิมะแดง (พลาด 3 ครั้ง = แพ้!)</p>
+                    <div id="glideDot" class="glide-dot hidden">⭐</div>
+                    <div id="hazardDot" class="hazard-dot hidden">💣</div>
+                </div>
+
+                <!-- เกมที่ 5: จำลำดับเสียงและปุ่ม (4 ปุ่ม ด่านแรก 4 ครั้ง กดผิดเกินกำหนด = แพ้) -->
+                <div id="memoryGameBox" class="mini-panel hidden">
+                    <p id="memoryStatusText" class="panel-desc">กด "เริ่มทดสอบ" — ด่าน 1 จะสลับเสียงและไฟ 4 ครั้ง แล้วให้กดตาม (ผิด 3 ครั้ง = แพ้!)</p>
+                    <div class="memory-pad" id="memoryPad">
+                        <button type="button" class="memory-btn" data-pad="0" style="--pad-color:#dc2626;" disabled>🔴 ปุ่ม 1</button>
+                        <button type="button" class="memory-btn" data-pad="1" style="--pad-color:#15803d;" disabled>🟢 ปุ่ม 2</button>
+                        <button type="button" class="memory-btn" data-pad="2" style="--pad-color:#2563eb;" disabled>🔵 ปุ่ม 3</button>
+                        <button type="button" class="memory-btn" data-pad="3" style="--pad-color:#d97706;" disabled>🟡 ปุ่ม 4</button>
+                    </div>
+                </div>
+            </div>
+
+            <p id="gameResult" class="game-result"></p>
+        </section>
+
+        <!-- ฟังก์ชันที่ 4 & 5: แบบสอบถาม และ สมุดบันทึกสด -->
+        <div class="bottom-grid">
+            <section id="surveySection" class="card">
+                <div class="section-header">
+                    <h2>📋 3. แบบสอบถามความพึงพอใจ</h2>
+                    <span class="section-tag">FEEDBACK</span>
+                </div>
+                <form id="surveyForm" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">ชื่อ-นามสกุล:</label>
+                        <input type="text" id="fullName" placeholder="ระบุชื่อ-นามสกุล">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail">อีเมล: <span class="req">*</span></label>
+                        <input type="email" id="userEmail" placeholder="example@email.com">
+                    </div>
+
+                    <div class="form-group" id="ratingGroup">
+                        <label>ระดับความพึงพอใจ: <span class="req">*</span></label>
+                        <div class="radio-options">
+                            <label><input type="radio" name="satisfaction" value="ดีมาก"> ดีมาก</label>
+                            <label><input type="radio" name="satisfaction" value="ปานกลาง"> ปานกลาง</label>
+                            <label><input type="radio" name="satisfaction" value="ควรปรับปรุง"> ควรปรับปรุง</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback">ข้อเสนอแนะเพิ่มเติม:</label>
+                        <textarea id="feedback" rows="3" placeholder="พิมพ์ข้อเสนอแนะหรือคำอวยพรคริสต์มาส..."></textarea>
+                    </div>
+
+                    <p id="formError" class="error-text"></p>
+                    <button type="submit" class="btn-primary">ส่งแบบสอบถาม</button>
+                </form>
+
+                <div id="surveySummary" class="summary-box hidden"></div>
+            </section>
+
+            <section id="notesSection" class="card">
+                <div class="section-header">
+                    <h2>📝 4. สมุดบันทึกด่วน (Live Notes)</h2>
+                    <span class="section-tag">GIFT NOTES</span>
+                </div>
+                <p class="sub-text">จดรายการของขวัญหรือโน้ตสั้นๆ (จำกัดไม่เกิน 200 ตัวอักษร)</p>
+                <textarea id="liveNote" rows="8" placeholder="พิมพ์โน้ตของคุณที่นี่..."></textarea>
+                <div id="charCounter" class="char-counter">พิมพ์ไปแล้ว: 0 / 200 ตัวอักษร</div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
