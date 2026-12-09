@@ -1,4 +1,33 @@
 // =========================================================================
+// เอฟเฟกต์หิมะตกทั้งหน้าเว็บ
+// =========================================================================
+const snowfallLayer = document.querySelector('#snowfallLayer');
+
+function createSnowflakes(count = 36) {
+    if (!snowfallLayer) return;
+    for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = i % 3 === 0 ? '❄' : '•';
+        const leftPct = Math.random() * 100;
+        const durationSec = 7 + Math.random() * 8;
+        const delaySec = -(Math.random() * 12);
+        const sizePx = 11 + Math.random() * 9;
+        const opacityVal = 0.45 + Math.random() * 0.45;
+
+        flake.style.left = `${leftPct}%`;
+        flake.style.animationDuration = `${durationSec}s`;
+        flake.style.animationDelay = `${delaySec}s`;
+        flake.style.fontSize = `${sizePx}px`;
+        flake.style.opacity = `${opacityVal}`;
+        snowfallLayer.appendChild(flake);
+    }
+}
+
+createSnowflakes();
+
+
+// =========================================================================
 // ฟังก์ชันที่ 1: ระบบยินดีต้อนรับเข้าสู่เว็บไซต์ (Welcome & Personalization)
 // =========================================================================
 const welcomeModal = document.querySelector('#welcomeModal');
@@ -7,6 +36,25 @@ const loginBtn = document.querySelector('#loginBtn');
 const loginError = document.querySelector('#loginError');
 const welcomeText = document.querySelector('#welcomeText');
 const themeToggleBtn = document.querySelector('#themeToggleBtn');
+
+const dashCartCount = document.querySelector('#dashCartCount');
+const dashCartTotal = document.querySelector('#dashCartTotal');
+const dashClearedGames = document.querySelector('#dashClearedGames');
+const dashSurveyStatus = document.querySelector('#dashSurveyStatus');
+
+const clearedGameSet = new Set();
+
+function syncDashboard() {
+    const itemCount = cartListEl.querySelectorAll('.cart-item').length;
+    dashCartCount.textContent = `${itemCount} ชิ้น`;
+    dashCartTotal.textContent = `${totalAmount.toLocaleString()} บาท`;
+    dashClearedGames.textContent = `${clearedGameSet.size} / 6 ด่าน`;
+}
+
+function updateThemeToggleLabel() {
+    const isLight = document.body.classList.contains('light-theme');
+    themeToggleBtn.textContent = isLight ? '🌙 ธีมมืด' : '☀️ ธีมสว่าง';
+}
 
 loginBtn.addEventListener('click', () => {
     const name = userNameInput.value.trim();
@@ -22,8 +70,12 @@ loginBtn.addEventListener('click', () => {
 });
 
 themeToggleBtn.addEventListener('click', () => {
-    document.body.classList.toggle('dark-theme');
+    document.body.classList.toggle('light-theme');
+    document.body.classList.toggle('dark-theme', !document.body.classList.contains('light-theme'));
+    updateThemeToggleLabel();
 });
+
+updateThemeToggleLabel();
 
 
 // =========================================================================
@@ -143,6 +195,7 @@ function addToCart(product) {
 
     totalAmount += product.price;
     totalPriceEl.textContent = totalAmount.toLocaleString();
+    syncDashboard();
 }
 
 cartListEl.addEventListener('click', (e) => {
@@ -157,12 +210,13 @@ cartListEl.addEventListener('click', (e) => {
         if (cartListEl.children.length === 0) {
             cartListEl.innerHTML = '<li class="empty-cart-msg">ยังไม่มีสินค้าในตะกร้า</li>';
         }
+        syncDashboard();
     }
 });
 
 
 // =========================================================================
-// ฟังก์ชันที่ 3: โซนมินิเกมทดสอบอุปกรณ์ 5 เกม (มีแพ้/ชนะทุกเกม)
+// ฟังก์ชันที่ 3: โซนมินิเกมทดสอบอุปกรณ์ + เกมต้นคริสต์มาส 360°
 // =========================================================================
 const gameTabs = document.querySelectorAll('.tab-btn');
 const startGameBtn = document.querySelector('#startGameBtn');
@@ -190,7 +244,19 @@ const memoryGameBox = document.querySelector('#memoryGameBox');
 const memoryStatusText = document.querySelector('#memoryStatusText');
 const memoryBtns = document.querySelectorAll('.memory-btn');
 
-// ท่อนฮุกเพลง Jingle Bells เรียงเป็นโน้ตให้กดตาม (E5 E5 E5 | E5 E5 E5 | E5 G5 C5 D5 E5)
+const guessGameBox = document.querySelector('#guessGameBox');
+const guessInput = document.querySelector('#guessInput');
+const guessSubmitBtn = document.querySelector('#guessSubmitBtn');
+const guessHintBox = document.querySelector('#guessHintBox');
+
+const tree360GameBox = document.querySelector('#tree360GameBox');
+const rotatableTree = document.querySelector('#rotatableTree');
+const treeAngleBadge = document.querySelector('#treeAngleBadge');
+const treeMissionBadge = document.querySelector('#treeMissionBadge');
+const collectOrnamentBtn = document.querySelector('#collectOrnamentBtn');
+const treeAngleSlider = document.querySelector('#treeAngleSlider');
+const treeBulbs = document.querySelectorAll('.tree-light');
+
 const JINGLE_BELLS_NOTES = ['E5', 'E5', 'E5', 'E5', 'E5', 'E5', 'E5', 'G5', 'C5', 'D5', 'E5'];
 const NOTE_FREQS = {
     C5: 523.25,
@@ -205,29 +271,31 @@ const GAME_GOALS = {
     keyboard: { target: 100, maxLives: 1, label: 'ดันแรงดันให้ถึง 100%', unit: '%' },
     music: { target: JINGLE_BELLS_NOTES.length, maxLives: 3, label: `กดโน้ตเพลงให้ครบ ${JINGLE_BELLS_NOTES.length} ตัว`, unit: 'โน้ต' },
     glide: { target: 12, maxLives: 3, label: 'เก็บดาวให้ครบ 12 ดวง', unit: 'ดวง' },
-    memory: { target: 3, maxLives: 3, label: 'ผ่านให้ครบ 3 ด่าน (เริ่มที่ 4 ลำดับ)', unit: 'ด่าน' }
+    memory: { target: 3, maxLives: 3, label: 'ผ่านให้ครบ 3 ด่าน (เริ่มที่ 4 ลำดับ)', unit: 'ด่าน' },
+    guess: { target: 1, maxLives: 5, label: 'ทายเลขลับ 1–50 ให้ถูก', unit: 'ครั้ง' }
 };
 
 const PAD_FREQUENCIES = [523.25, 659.25, 783.99, 1046.5];
+const TREE_ANGLES = [0, 60, 120, 180, 240, 300];
 
 let currentGame = 'clicker';
 let score = 0;
 let lives = 3;
 let isGameActive = false;
 
-// ตัวแปรเกมที่ 2: แรงดันต้าน
 let pressureValue = 25;
 let pressureInterval = null;
 
-// ตัวแปรเกมที่ 3: โน้ตเพลงคริสต์มาส
 let songIndex = 0;
 
-// ตัวแปรเกมที่ 5: จำลำดับเสียงและปุ่ม 4 ปุ่ม
 let sequenceTimers = [];
 let memoryLevel = 1;
 let memorySequence = [];
 let userStepIndex = 0;
 let isShowingSequence = false;
+
+let secretNumber = 0;
+let guessAttempts = 0;
 
 function playTone(freq = 659.25, duration = 0.22, type = 'sine') {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -239,6 +307,34 @@ function playTone(freq = 659.25, duration = 0.22, type = 'sine') {
     osc.connect(ctx.destination);
     osc.start();
     osc.stop(ctx.currentTime + duration);
+}
+
+function updateTreeTransform() {
+    const norm = normalizeAngle360(treeAngle);
+    treeAngle = norm;
+    treeAngleSlider.value = Math.round(norm);
+    treeAngleBadge.textContent = `🔄 มุมหมุน: ${Math.round(norm)}°`;
+    rotatableTree.style.transform = `translate(calc(-50% + ${treeOffsetX}px), calc(-50% + ${treeOffsetY}px)) rotateY(${norm}deg)`;
+}
+
+function setTreePosition(dx, dy) {
+    const maxX = Math.max(40, tree360GameBox.clientWidth * 0.34);
+    const maxY = Math.max(25, tree360GameBox.clientHeight * 0.2);
+    treeOffsetX = Math.max(-maxX, Math.min(maxX, dx));
+    treeOffsetY = Math.max(-maxY, Math.min(maxY, dy));
+    updateTreeTransform();
+}
+
+function pickNextTreeAngle() {
+    const candidates = TREE_ANGLES.filter(a => a !== targetTreeAngle);
+    targetTreeAngle = candidates[Math.floor(Math.random() * candidates.length)];
+    treeMissionBadge.textContent = `💡 หมุนต้นไม้ไปที่มุม ${targetTreeAngle}° แล้วกดติดตั้งไฟ!`;
+}
+
+function isNearTargetAngle() {
+    const diff = Math.abs(normalizeAngle360(treeAngle) - targetTreeAngle);
+    const shortest = Math.min(diff, 360 - diff);
+    return shortest <= 18;
 }
 
 function clearSequenceTimers() {
@@ -266,8 +362,13 @@ function setMemoryPadsDisabled(disabled) {
     });
 }
 
+function resetGuessHintStyle() {
+    guessHintBox.classList.remove('hint-high', 'hint-low', 'hint-win');
+}
+
 function resetAllMiniGames() {
     isGameActive = false;
+    isDraggingTree = false;
     clearInterval(pressureInterval);
     clearSequenceTimers();
     score = 0;
@@ -276,6 +377,7 @@ function resetAllMiniGames() {
     memorySequence = [];
     userStepIndex = 0;
     isShowingSequence = false;
+    guessAttempts = 0;
 
     const goal = GAME_GOALS[currentGame];
     lives = goal.maxLives;
@@ -297,11 +399,28 @@ function resetAllMiniGames() {
     glideDot.classList.add('hidden');
     hazardDot.classList.add('hidden');
     setMemoryPadsDisabled(true);
+
+    guessInput.disabled = true;
+    guessInput.value = '';
+    guessSubmitBtn.disabled = true;
+    resetGuessHintStyle();
+    guessHintBox.textContent = 'รอเริ่มเกมทายเลข...';
+
+    treeAngle = 0;
+    treeOffsetX = 0;
+    treeOffsetY = 0;
+    targetTreeAngle = 0;
+    treeBulbs.forEach(bulb => bulb.classList.remove('lit-bulb'));
+    if (collectOrnamentBtn) collectOrnamentBtn.disabled = true;
+    if (treeMissionBadge) treeMissionBadge.textContent = '💡 กด "เริ่มทดสอบ" เพื่อเริ่มประดับไฟต้นไม้ 360°';
+    if (typeof updateTreeTransform === 'function' && rotatableTree) updateTreeTransform();
+
     startGameBtn.disabled = false;
 }
 
 function finishGame(message, isWin) {
     isGameActive = false;
+    isDraggingTree = false;
     clearInterval(pressureInterval);
     clearSequenceTimers();
     targetBtn.disabled = true;
@@ -310,10 +429,18 @@ function finishGame(message, isWin) {
     setNoteBtnsDisabled(true);
     noteBtns.forEach(btn => btn.classList.remove('cue-note'));
     setMemoryPadsDisabled(true);
+    guessInput.disabled = true;
+    guessSubmitBtn.disabled = true;
+    if (collectOrnamentBtn) collectOrnamentBtn.disabled = true;
     startGameBtn.disabled = false;
 
     gameResultEl.textContent = message;
     gameResultEl.classList.toggle('lose-text', !isWin);
+
+    if (isWin) {
+        clearedGameSet.add(currentGame);
+        syncDashboard();
+    }
 }
 
 function loseLife(loseMessage) {
@@ -340,6 +467,8 @@ function switchGameView(gameName) {
     musicGameBox.classList.toggle('hidden', gameName !== 'music');
     glideGameBox.classList.toggle('hidden', gameName !== 'glide');
     memoryGameBox.classList.toggle('hidden', gameName !== 'memory');
+    guessGameBox.classList.toggle('hidden', gameName !== 'guess');
+    if (tree360GameBox) tree360GameBox.classList.toggle('hidden', gameName !== 'tree360');
 
     if (gameName === 'music') {
         musicPromptEl.textContent = 'กด "เริ่มทดสอบ" เพื่อเล่นโน้ตเพลง Jingle Bells ให้ครบตามลำดับ';
@@ -390,7 +519,7 @@ function startMemoryRound() {
     userStepIndex = 0;
     setMemoryPadsDisabled(true);
 
-    const seqLength = 3 + memoryLevel; // ด่าน 1 = 4 ครั้ง
+    const seqLength = 3 + memoryLevel;
     memorySequence = Array.from({ length: seqLength }, () => Math.floor(Math.random() * 4));
     memoryStatusText.textContent = `ด่านที่ ${memoryLevel}: ฟังเสียงและจำลำดับ ${seqLength} ปุ่ม...`;
 
@@ -446,10 +575,17 @@ startGameBtn.addEventListener('click', () => {
         moveGlideAndHazard();
     } else if (currentGame === 'memory') {
         startMemoryRound();
+    } else if (currentGame === 'guess') {
+        secretNumber = Math.floor(Math.random() * 50) + 1;
+        guessInput.disabled = false;
+        guessSubmitBtn.disabled = false;
+        guessInput.focus();
+        resetGuessHintStyle();
+        guessHintBox.textContent = 'สุ่มเลขลับ 1–50 แล้ว กรอกเลขแล้วกด "ทายผล"';
     }
 });
 
-// เกม 1: ยิงกล่องของขวัญ
+// เกม 1
 targetBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (!isGameActive || currentGame !== 'clicker') return;
@@ -482,7 +618,7 @@ function moveTargetRandomly() {
     targetBtn.style.left = `${randomLeft}px`;
 }
 
-// เกม 2: รัวสเปซบาร์สู้แรงดัน
+// เกม 2 & คีย์บอร์ดควบคุมต้นคริสต์มาส 360°
 document.addEventListener('keydown', (e) => {
     if (currentGame === 'keyboard' && isGameActive && e.code === 'Space') {
         e.preventDefault();
@@ -495,10 +631,11 @@ document.addEventListener('keydown', (e) => {
         if (pressureValue >= 100) {
             finishGame('🎉 ชนะแล้ว! กดสเปซบาร์สู้แรงดันจนพุ่งถึง 100%', true);
         }
+        return;
     }
 });
 
-// เกม 3: โน้ตเพลงคริสต์มาส (Jingle Bells)
+// เกม 3
 noteBtns.forEach(btn => {
     btn.addEventListener('click', () => {
         if (!isGameActive || currentGame !== 'music') return;
@@ -529,7 +666,7 @@ noteBtns.forEach(btn => {
     });
 });
 
-// เกม 4: กวาดหิมะเก็บดาว (เก็บดาว 12 ดวงชนะ / โดนทุ่นระเบิด 3 ครั้งแพ้)
+// เกม 4
 glideDot.addEventListener('mouseenter', () => {
     if (!isGameActive || currentGame !== 'glide') return;
     const goal = GAME_GOALS.glide;
@@ -551,7 +688,7 @@ hazardDot.addEventListener('mouseenter', () => {
     }
 });
 
-// เกม 5: จำลำดับเสียงและปุ่ม (4 ปุ่ม ด่านแรก 4 ครั้ง กดผิด 3 ครั้งแพ้)
+// เกม 5
 memoryBtns.forEach(btn => {
     btn.addEventListener('click', () => {
         if (!isGameActive || currentGame !== 'memory' || isShowingSequence) return;
@@ -613,7 +750,45 @@ memoryBtns.forEach(btn => {
     });
 });
 
+// เกม 6
+guessSubmitBtn.addEventListener('click', () => {
+    if (!isGameActive || currentGame !== 'guess') return;
+    const val = parseInt(guessInput.value, 10);
+    if (Number.isNaN(val) || val < 1 || val > 50) {
+        resetGuessHintStyle();
+        guessHintBox.classList.add('hint-high');
+        guessHintBox.textContent = '⚠️ กรุณากรอกตัวเลขระหว่าง 1 ถึง 50';
+        return;
+    }
+
+    guessAttempts++;
+    clickScoreEl.textContent = `${guessAttempts} ครั้ง`;
+
+    if (val === secretNumber) {
+        resetGuessHintStyle();
+        guessHintBox.classList.add('hint-win');
+        guessHintBox.textContent = `🎯 ถูกต้อง! เลขลับคือ ${secretNumber} (ทายไป ${guessAttempts} ครั้ง)`;
+        finishGame(`🎉 ชนะแล้ว! ทายเลขลับ ${secretNumber} ถูกในครั้งที่ ${guessAttempts}`, true);
+        return;
+    }
+
+    const isDead = loseLife(`❌ แพ้แล้ว! ทายผิดครบ 5 ครั้ง (เลขลับคือ ${secretNumber})`);
+    if (!isDead) {
+        resetGuessHintStyle();
+        if (val > secretNumber) {
+            guessHintBox.classList.add('hint-high');
+            guessHintBox.textContent = `ค่าที่ทายสูงเกินไป (${val})`;
+        } else {
+            guessHintBox.classList.add('hint-low');
+            guessHintBox.textContent = `ค่าที่ทายต่ำเกินไป (${val})`;
+        }
+        guessInput.value = '';
+        guessInput.focus();
+    }
+});
+
 switchGameView('clicker');
+syncDashboard();
 
 
 // =========================================================================
@@ -667,6 +842,8 @@ surveyForm.addEventListener('submit', function(e) {
         <p><strong>ความพึงพอใจ:</strong> ${selectedRating.value}</p>
         <p><strong>ข้อเสนอแนะ:</strong> ${feedbackDisplay}</p>
     `;
+
+    dashSurveyStatus.textContent = `ส่งแล้ว (${selectedRating.value})`;
 });
 
 

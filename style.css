@@ -1,26 +1,5 @@
-/* กำหนดตัวแปรสีคริสต์มาสสำหรับ Light Mode */
-:root {
-    --bg-color: #fff8f6;
-    --bg-gradient:
-        radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.12) 0%, transparent 38%),
-        radial-gradient(circle at 88% 15%, rgba(21, 128, 61, 0.12) 0%, transparent 40%),
-        linear-gradient(180deg, #fffdf9 0%, #fef2f2 55%, #f0fdf4 100%);
-    --card-bg: #ffffff;
-    --text-color: #1e293b;
-    --sub-text: #64748b;
-    --border-color: #e2e8f0;
-    --primary: #b91c1c;
-    --primary-hover: #991b1b;
-    --primary-soft: rgba(185, 28, 28, 0.1);
-    --accent: #15803d;
-    --gold: #d97706;
-    --danger: #dc2626;
-    --arena-bg: #f8fafc;
-    --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 14px 30px rgba(153, 27, 27, 0.14);
-}
-
-/* กำหนดตัวแปรสีคริสต์มาสสำหรับ Dark Mode */
+/* กำหนดตัวแปรสีคริสต์มาสเริ่มต้นเป็น Dark Mode */
+:root,
 body.dark-theme {
     --bg-color: #0b1914;
     --bg-gradient:
@@ -40,6 +19,28 @@ body.dark-theme {
     --arena-bg: #0c1813;
     --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 16px 34px rgba(0, 0, 0, 0.55);
+}
+
+/* กำหนดตัวแปรสีคริสต์มาสสำหรับ Light Mode (เมื่อสลับธีม) */
+body.light-theme {
+    --bg-color: #fff8f6;
+    --bg-gradient:
+        radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(21, 128, 61, 0.12) 0%, transparent 40%),
+        linear-gradient(180deg, #fffdf9 0%, #fef2f2 55%, #f0fdf4 100%);
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --sub-text: #64748b;
+    --border-color: #e2e8f0;
+    --primary: #b91c1c;
+    --primary-hover: #991b1b;
+    --primary-soft: rgba(185, 28, 28, 0.1);
+    --accent: #15803d;
+    --gold: #d97706;
+    --danger: #dc2626;
+    --arena-bg: #f8fafc;
+    --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 14px 30px rgba(153, 27, 27, 0.14);
 }
 
 *,
@@ -62,6 +63,40 @@ body {
     transition: background-color 0.3s, color 0.3s;
     line-height: 1.6;
     min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* เอฟเฟกต์หิมะตกทั้งหน้าเว็บ */
+.snowfall-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -16px;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    user-select: none;
+    animation-name: snowFallAnim;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes snowFallAnim {
+    0% {
+        transform: translate3d(0, -16px, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(18px, 50vh, 0) rotate(180deg);
+    }
+    100% {
+        transform: translate3d(-14px, 105vh, 0) rotate(360deg);
+    }
 }
 
 /* Modal ยินดีต้อนรับ */
@@ -225,6 +260,8 @@ body {
 
 /* โครงสร้างหลัก */
 .container {
+    position: relative;
+    z-index: 10;
     max-width: 1160px;
     margin: 28px auto 48px;
     padding: 0 20px;
@@ -267,6 +304,206 @@ body {
     border: 1px solid rgba(21, 128, 61, 0.28);
     padding: 4px 10px;
     border-radius: 999px;
+}
+
+/* แดชบอร์ดสรุปผล */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.dash-item {
+    background: var(--arena-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dash-label {
+    font-size: 0.82rem;
+    color: var(--sub-text);
+    font-weight: 600;
+}
+
+.dash-value {
+    font-size: 1.15rem;
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* Section ต้นคริสต์มาส 3D แยกต่างหาก */
+.showcase-stage {
+    position: relative;
+    height: 330px;
+    background:
+        radial-gradient(ellipse at 50% 82%, rgba(251, 191, 36, 0.14) 0%, transparent 24%),
+        linear-gradient(180deg, var(--arena-bg) 0%, var(--card-bg) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    perspective: 750px;
+    overflow: hidden;
+    user-select: none;
+}
+
+.showcase-stage::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 82%;
+    width: 190px;
+    height: 24px;
+    transform: translate(-50%, -50%) rotateX(72deg);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+}
+
+.showcase-top-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+}
+
+.tree3d-model {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: 132px;
+    height: 182px;
+    transform-style: preserve-3d;
+    transform: translate(-50%, -50%) rotateY(0deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: grab;
+    z-index: 5;
+    touch-action: none;
+}
+
+.tree3d-model:active {
+    cursor: grabbing;
+}
+
+.t3d-star {
+    font-size: 2.05rem;
+    line-height: 1;
+    margin-bottom: -2px;
+    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 1));
+    z-index: 8;
+    transform: translateZ(18px);
+}
+
+.t3d-crown {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    background:
+        radial-gradient(ellipse at 30% 20%, rgba(187, 247, 208, 0.82) 0 2%, transparent 3%),
+        radial-gradient(ellipse at 68% 35%, rgba(74, 222, 128, 0.52) 0 3%, transparent 4%),
+        linear-gradient(105deg, #052e16 0%, #166534 28%, #22c55e 48%, #15803d 72%, #052e16 100%);
+    border: 1px solid rgba(134, 239, 172, 0.38);
+    border-radius: 50% 50% 10% 10% / 18% 18% 82% 82%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 10px 8px;
+    box-shadow:
+        inset 12px 0 18px rgba(5, 46, 22, 0.28),
+        inset -10px 0 16px rgba(5, 46, 22, 0.34),
+        0 10px 16px rgba(20, 83, 45, 0.28);
+}
+
+.t3d-crown::before,
+.t3d-crown::after {
+    content: "";
+    display: none;
+}
+
+.c-top {
+    width: 58px;
+    height: 40px;
+    z-index: 7;
+    margin-bottom: -2px;
+}
+
+.c-mid {
+    width: 88px;
+    height: 48px;
+    z-index: 6;
+    margin-top: -8px;
+}
+
+.c-bot {
+    width: 118px;
+    height: 56px;
+    z-index: 5;
+    margin-top: -10px;
+}
+
+.bulb {
+    position: relative;
+    z-index: 12;
+    font-size: 0.78rem;
+    line-height: 1;
+    opacity: 0.25;
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+.tree3d-model.lights-on .bulb {
+    opacity: 1;
+    transform: translateZ(12px) scale(1.28);
+    filter: drop-shadow(0 0 7px #fef08a);
+}
+
+.b-red { color: #ff4d4d; }
+.b-gold { color: #fde047; }
+.b-green { color: #86efac; }
+.b-blue { color: #7dd3fc; }
+
+.t3d-trunk {
+    width: 28px;
+    height: 20px;
+    background: linear-gradient(90deg, #451a03, #92400e 45%, #78350f 70%, #451a03);
+    border: 1px solid #451a03;
+    border-radius: 0 0 8px 8px;
+    box-shadow: inset 5px 0 8px rgba(69, 26, 3, 0.5);
+}
+
+.t3d-base {
+    margin-top: 2px;
+    background: linear-gradient(180deg, #78350f, #451a03);
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 50%;
+    box-shadow: 0 7px 10px rgba(0, 0, 0, 0.35);
+}
+
+.showcase-bottom-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
 }
 
 /* ปุ่มมาตรฐาน */
@@ -452,7 +689,7 @@ button:active:not(:disabled) {
     color: var(--primary);
 }
 
-/* ฟังก์ชันที่ 3: UI โซนเกม 5 เกม */
+/* ฟังก์ชันที่ 3: UI โซนเกม */
 .game-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -499,7 +736,7 @@ button:active:not(:disabled) {
 
 .game-arena {
     position: relative;
-    height: 300px;
+    height: 360px;
     background: linear-gradient(180deg, var(--arena-bg) 0%, var(--card-bg) 100%);
     border: 1px solid var(--border-color);
     border-radius: 18px;
@@ -528,7 +765,7 @@ button:active:not(:disabled) {
 
 .target-btn {
     position: absolute;
-    top: 125px;
+    top: 150px;
     left: 200px;
     background: linear-gradient(135deg, var(--danger), #991b1b);
     color: #ffffff;
@@ -546,7 +783,7 @@ button:active:not(:disabled) {
     cursor: not-allowed;
 }
 
-/* เกมที่ 2: แถบเลื่อนสู้แรงดัน */
+/* เกมที่ 2 */
 .sleigh-track {
     position: relative;
     width: 100%;
@@ -579,7 +816,7 @@ button:active:not(:disabled) {
     color: var(--primary);
 }
 
-/* เกมที่ 3: โน้ตเพลงคริสต์มาส */
+/* เกมที่ 3 */
 .music-sheet {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -620,7 +857,7 @@ button:active:not(:disabled) {
     transform: translateY(-4px);
 }
 
-/* เกมที่ 4: ดาวทองคำ & ทุ่นหิมะแดง */
+/* เกมที่ 4 */
 .glide-dot {
     position: absolute;
     width: 44px;
@@ -651,7 +888,7 @@ button:active:not(:disabled) {
     cursor: not-allowed;
 }
 
-/* เกมที่ 5: แผง 4 ปุ่มจำลำดับเสียงและปุ่ม */
+/* เกมที่ 5 */
 .memory-pad {
     display: grid;
     grid-template-columns: repeat(2, minmax(120px, 160px));
@@ -680,6 +917,260 @@ button:active:not(:disabled) {
     border-color: #ffffff;
     box-shadow: 0 0 22px var(--pad-color, #fbbf24);
     transform: scale(1.05);
+}
+
+/* เกมที่ 6 */
+.guess-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.guess-input {
+    width: 130px;
+    padding: 10px 14px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.guess-hint {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.guess-hint.hint-high {
+    background: rgba(220, 38, 38, 0.14);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.guess-hint.hint-low {
+    background: rgba(217, 119, 6, 0.15);
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.guess-hint.hint-win {
+    background: rgba(21, 128, 61, 0.18);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* เกมที่ 7: ต้นคริสต์มาสในสนามเกม */
+.tree360-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 700px;
+    overflow: hidden;
+    user-select: none;
+    background: radial-gradient(ellipse at 50% 78%, rgba(251, 191, 36, 0.12) 0%, transparent 22%);
+}
+
+.tree360-stage::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 77%;
+    width: 170px;
+    height: 22px;
+    transform: translate(-50%, -50%) rotateX(72deg);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+}
+
+.tree360-hud {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+}
+
+.tree-pill {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.mission-pill {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.tree-action-btn {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+.tree360-rig {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: 120px;
+    height: 168px;
+    transform-style: preserve-3d;
+    transform: translate(-50%, -50%) rotateY(0deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: grab;
+    z-index: 5;
+    touch-action: none;
+}
+
+.tree360-rig:active {
+    cursor: grabbing;
+}
+
+.tree-star-top {
+    font-size: 1.9rem;
+    line-height: 1;
+    margin-bottom: -2px;
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 1));
+    z-index: 8;
+    transform: translateZ(16px);
+}
+
+.tree-tier {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    background:
+        radial-gradient(ellipse at 30% 20%, rgba(187, 247, 208, 0.72) 0 2%, transparent 3%),
+        radial-gradient(ellipse at 68% 35%, rgba(74, 222, 128, 0.46) 0 3%, transparent 4%),
+        linear-gradient(105deg, #052e16 0%, #166534 28%, #22c55e 48%, #15803d 72%, #052e16 100%);
+    border: 1px solid rgba(134, 239, 172, 0.36);
+    border-radius: 50% 50% 10% 10% / 18% 18% 82% 82%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 9px 7px;
+    box-shadow:
+        inset 10px 0 16px rgba(5, 46, 22, 0.28),
+        inset -9px 0 14px rgba(5, 46, 22, 0.34),
+        0 9px 14px rgba(20, 83, 45, 0.28);
+}
+
+.tree-tier::before,
+.tree-tier::after {
+    content: "";
+    display: none;
+}
+
+.tier-1 {
+    width: 54px;
+    height: 36px;
+    z-index: 7;
+    margin-bottom: -2px;
+}
+
+.tier-2 {
+    width: 80px;
+    height: 44px;
+    z-index: 6;
+    margin-top: -8px;
+}
+
+.tier-3 {
+    width: 108px;
+    height: 50px;
+    z-index: 5;
+    margin-top: -10px;
+}
+
+.tree-light {
+    position: relative;
+    z-index: 12;
+    font-size: 0.72rem;
+    line-height: 1;
+    opacity: 0.35;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.tree-light.lit-bulb {
+    opacity: 1;
+    transform: translateZ(12px) scale(1.28);
+    filter: drop-shadow(0 0 7px #fef08a);
+}
+
+.l-red { color: #ff4d4d; }
+.l-gold { color: #fde047; }
+.l-green { color: #86efac; }
+.l-blue { color: #7dd3fc; }
+
+.tree-trunk {
+    width: 26px;
+    height: 20px;
+    background: linear-gradient(90deg, #451a03, #92400e 45%, #78350f 70%, #451a03);
+    border: 1px solid #451a03;
+    border-radius: 0 0 7px 7px;
+}
+
+.tree-pedestal {
+    margin-top: 2px;
+    background: linear-gradient(180deg, #78350f, #451a03);
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 50%;
+    box-shadow: 0 7px 10px rgba(0, 0, 0, 0.35);
+}
+
+.tree360-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.move-pad,
+.rotate-pad {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.mini-ctl {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+}
+
+.rotate-pad input[type="range"] {
+    width: 110px;
+    accent-color: var(--primary);
+    cursor: pointer;
 }
 
 .game-result {
@@ -793,7 +1284,8 @@ textarea:focus {
 }
 
 @media (max-width: 980px) {
-    .product-grid {
+    .product-grid,
+    .dashboard-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -807,10 +1299,15 @@ textarea:focus {
     .cart-box {
         position: static;
     }
+
+    .game-arena {
+        height: 410px;
+    }
 }
 
 @media (max-width: 520px) {
-    .product-grid {
+    .product-grid,
+    .dashboard-grid {
         grid-template-columns: 1fr;
     }
 }
