@@ -1,46 +1,65 @@
-/* กำหนดตัวแปรสีคริสต์มาสเริ่มต้นเป็น Dark Mode */
+/* =========================================================================
+   IT Gadget & Fun Hub — Christmas Edition
+   style.css
+   -------------------------------------------------------------------------
+   แนวคิดดีไซน์: "ป่าสนยามค่ำคืน" พื้นเขียวสนเข้ม + แดงแครนเบอร์รี + ทองอุ่น
+   ให้ต้นคริสต์มาส 3D เป็นพระเอกของหน้า ส่วนอื่นเรียบ สงบ อ่านง่าย
+   ตัวอักษร: Mitr (หัวข้อ มีบุคลิกอบอุ่น) + Noto Sans Thai (เนื้อหา)
+   ========================================================================= */
+
+/* ---------- ตัวแปรสี: ธีมมืด (ค่าเริ่มต้น) ---------- */
 :root,
 body.dark-theme {
-    --bg-color: #0b1914;
-    --bg-gradient:
-        radial-gradient(circle at 15% 12%, rgba(185, 28, 28, 0.24) 0%, transparent 40%),
-        radial-gradient(circle at 85% 18%, rgba(21, 128, 61, 0.28) 0%, transparent 42%),
-        linear-gradient(180deg, #0b1914 0%, #140c10 100%);
-    --card-bg: #12241d;
-    --text-color: #fef9ef;
-    --sub-text: #a7c4b8;
-    --border-color: #244437;
-    --primary: #ef4444;
-    --primary-hover: #f87171;
-    --primary-soft: rgba(239, 68, 68, 0.18);
-    --accent: #4ade80;
-    --gold: #fbbf24;
-    --danger: #f87171;
-    --arena-bg: #0c1813;
-    --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 16px 34px rgba(0, 0, 0, 0.55);
+    --bg: #06130f;
+    --bg-2: #0a1d16;
+    --surface: rgba(17, 43, 33, 0.72);
+    --surface-2: rgba(255, 255, 255, 0.05);
+    --field-bg: rgba(0, 0, 0, 0.28);
+    --nav-bg: rgba(6, 19, 15, 0.78);
+    --border: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --text: #f6f1e6;
+    --muted: #9db8ab;
+    --accent: #e23a52;
+    --accent-2: #b3152f;
+    --accent-soft: rgba(226, 58, 82, 0.16);
+    --gold: #f5c65c;
+    --gold-soft: rgba(245, 198, 92, 0.14);
+    --green: #3fbf7a;
+    --green-soft: rgba(63, 191, 122, 0.16);
+    --danger: #ff7a8a;
+    --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.5);
+    --page-glow:
+        radial-gradient(900px 520px at 8% -8%, rgba(226, 58, 82, 0.2), transparent 62%),
+        radial-gradient(900px 560px at 96% 2%, rgba(63, 191, 122, 0.17), transparent 62%);
 }
 
-/* กำหนดตัวแปรสีคริสต์มาสสำหรับ Light Mode (เมื่อสลับธีม) */
+/* ---------- ตัวแปรสี: ธีมสว่าง (โทนน้ำแข็ง-หิมะ) ---------- */
 body.light-theme {
-    --bg-color: #fff8f6;
-    --bg-gradient:
-        radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.12) 0%, transparent 38%),
-        radial-gradient(circle at 88% 15%, rgba(21, 128, 61, 0.12) 0%, transparent 40%),
-        linear-gradient(180deg, #fffdf9 0%, #fef2f2 55%, #f0fdf4 100%);
-    --card-bg: #ffffff;
-    --text-color: #1e293b;
-    --sub-text: #64748b;
-    --border-color: #e2e8f0;
-    --primary: #b91c1c;
-    --primary-hover: #991b1b;
-    --primary-soft: rgba(185, 28, 28, 0.1);
-    --accent: #15803d;
-    --gold: #d97706;
-    --danger: #dc2626;
-    --arena-bg: #f8fafc;
-    --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 14px 30px rgba(153, 27, 27, 0.14);
+    --bg: #e8f1ee;
+    --bg-2: #f6faf9;
+    --surface: rgba(255, 255, 255, 0.86);
+    --surface-2: rgba(14, 56, 42, 0.05);
+    --field-bg: #ffffff;
+    --nav-bg: rgba(246, 250, 249, 0.85);
+    --border: rgba(14, 56, 42, 0.12);
+    --border-strong: rgba(14, 56, 42, 0.24);
+    --text: #0e2a20;
+    --muted: #4a675a;
+    --accent: #c01f3a;
+    --accent-2: #9b1230;
+    --accent-soft: rgba(192, 31, 58, 0.1);
+    --gold: #a05f06;
+    --gold-soft: rgba(160, 95, 6, 0.12);
+    --green: #1b7f4f;
+    --green-soft: rgba(27, 127, 79, 0.12);
+    --danger: #c81e3a;
+    --shadow-sm: 0 6px 18px rgba(14, 56, 42, 0.08);
+    --shadow-md: 0 18px 40px rgba(14, 56, 42, 0.16);
+    --page-glow:
+        radial-gradient(900px 520px at 8% -8%, rgba(192, 31, 58, 0.1), transparent 62%),
+        radial-gradient(900px 560px at 96% 2%, rgba(27, 127, 79, 0.12), transparent 62%);
 }
 
 *,
@@ -49,25 +68,54 @@ body.light-theme {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 92px; /* เผื่อความสูงของ navbar ตอนกดลิงก์เมนู */
 }
 
 body {
-    background: var(--bg-gradient);
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    transition: background-color 0.3s, color 0.3s;
-    line-height: 1.6;
+    font-family: 'Noto Sans Thai', 'Leelawadee UI', Tahoma, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--page-glow), linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    background-color: var(--bg);
     min-height: 100vh;
-    position: relative;
     overflow-x: hidden;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-/* เอฟเฟกต์หิมะตกทั้งหน้าเว็บ */
+body.modal-open {
+    overflow: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Mitr', 'Noto Sans Thai', sans-serif;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- หิมะตกทั้งหน้าเว็บ ---------- */
 .snowfall-layer {
     position: fixed;
     inset: 0;
@@ -80,203 +128,263 @@ body {
     position: absolute;
     top: -16px;
     color: #ffffff;
-    text-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    text-shadow: 0 1px 4px rgba(15, 42, 33, 0.35);
     user-select: none;
-    animation-name: snowFallAnim;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
+    will-change: transform;
+    animation: snowFall linear infinite;
 }
 
-@keyframes snowFallAnim {
-    0% {
-        transform: translate3d(0, -16px, 0) rotate(0deg);
-    }
-    50% {
-        transform: translate3d(18px, 50vh, 0) rotate(180deg);
-    }
-    100% {
-        transform: translate3d(-14px, 105vh, 0) rotate(360deg);
-    }
+@keyframes snowFall {
+    0%   { transform: translate3d(0, -16px, 0) rotate(0deg); }
+    50%  { transform: translate3d(18px, 50vh, 0) rotate(180deg); }
+    100% { transform: translate3d(-14px, 105vh, 0) rotate(360deg); }
 }
 
-/* Modal ยินดีต้อนรับ */
+/* ---------- Modal ต้อนรับ ---------- */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.78);
-    backdrop-filter: blur(6px);
+    z-index: 1000;
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
+    background: rgba(3, 10, 7, 0.78);
+    backdrop-filter: blur(8px);
 }
 
 .modal-box {
-    background: var(--card-bg);
-    color: var(--text-color);
-    padding: 32px 28px;
-    border-radius: 22px;
-    border: 2px solid var(--gold);
     width: 92%;
-    max-width: 420px;
+    max-width: 430px;
+    padding: 34px 30px 30px;
     text-align: center;
+    color: var(--text);
+    background:
+        radial-gradient(120% 80% at 50% 0%, rgba(245, 198, 92, 0.14), transparent 60%),
+        var(--surface);
+    background-color: #0f281e;
+    border: 1px solid rgba(245, 198, 92, 0.45);
+    border-radius: 26px;
     box-shadow: var(--shadow-md);
+}
+
+body.light-theme .modal-box {
+    background-color: #ffffff;
 }
 
 .modal-badge {
     display: inline-block;
-    background: rgba(21, 128, 61, 0.14);
-    color: var(--accent);
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    padding: 4px 12px;
+    margin-bottom: 12px;
+    padding: 4px 14px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold);
+    background: var(--gold-soft);
 }
 
 .modal-box h2 {
-    font-size: 1.4rem;
-    margin-bottom: 6px;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
 }
 
 .modal-box p {
-    color: var(--sub-text);
+    color: var(--muted);
     font-size: 0.95rem;
 }
 
 .modal-box input {
     width: 100%;
-    padding: 12px 14px;
-    margin: 16px 0 8px;
-    border: 2px solid var(--border-color);
-    border-radius: 12px;
+    margin: 18px 0 8px;
+    padding: 13px 16px;
     font-size: 1rem;
-    background: var(--arena-bg);
-    color: var(--text-color);
+    color: var(--text);
+    background: var(--field-bg);
+    border: 2px solid var(--border-strong);
+    border-radius: 14px;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .modal-box input:focus {
-    border-color: var(--primary);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px var(--gold-soft);
 }
 
-/* Navbar + แถบเมนูแนวนอนเรียงจากซ้ายไปขวา */
+/* ---------- แถบเมนูด้านบน ---------- */
 .navbar {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--card-bg);
-    border-bottom: 2px solid var(--gold);
-    padding: 14px 32px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
-    box-shadow: var(--shadow-sm);
+    gap: 10px 20px;
+    padding: 10px 28px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid var(--border);
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 }
 
 .brand-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #b91c1c, #15803d);
-    border: 2px solid var(--gold);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
     font-size: 1.4rem;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #c5223c, #146b3d);
+    box-shadow: 0 0 0 2px var(--gold), 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
 .brand h1 {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: var(--text-color);
+    font-size: 1.15rem;
+    line-height: 1.2;
 }
 
 .welcome-badge {
     display: inline-block;
-    background: var(--primary-soft);
-    color: var(--primary);
-    padding: 2px 12px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.85rem;
     margin-top: 2px;
+    padding: 0 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border-radius: 999px;
 }
 
 .top-nav-bar {
     display: flex;
-    flex-direction: row;
+    flex: 1;
+    justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
 }
 
 .nav-link {
-    text-decoration: none;
-    color: var(--text-color);
-    background: var(--arena-bg);
-    border: 1px solid var(--border-color);
-    padding: 7px 14px;
-    border-radius: 999px;
+    padding: 6px 14px;
     font-size: 0.9rem;
-    font-weight: 700;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
 }
 
 .nav-link:hover {
-    background: var(--primary);
-    color: #ffffff;
-    border-color: var(--primary);
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+.nav-link[aria-current="true"] {
+    color: var(--gold);
+    background: var(--gold-soft);
+    border-color: rgba(245, 198, 92, 0.35);
 }
 
 .nav-controls {
     display: flex;
     align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .clock-box {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 1.05rem;
-    font-weight: 700;
-    background: var(--arena-bg);
+    padding: 7px 14px;
+    font-family: 'Mitr', monospace;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
     color: var(--gold);
-    padding: 8px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     border-radius: 10px;
-    border: 1px solid var(--border-color);
 }
 
-/* โครงสร้างหลัก */
+/* ---------- ปุ่ม ---------- */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: transform 0.15s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    color: #ffffff;
+    background: linear-gradient(180deg, #ee4a63 0%, var(--accent-2) 100%);
+    box-shadow: 0 6px 16px rgba(179, 21, 47, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #f6607a 0%, #c41a38 100%);
+    box-shadow: 0 8px 20px rgba(179, 21, 47, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary:disabled {
+    color: rgba(255, 255, 255, 0.7);
+    background: #5c6b64;
+    box-shadow: none;
+}
+
+.btn-outline {
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+}
+
+.btn-outline:hover:not(:disabled) {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: var(--gold-soft);
+}
+
+.btn-full {
+    width: 100%;
+    padding: 13px;
+    font-size: 1rem;
+}
+
+.mini-ctl {
+    padding: 6px 12px;
+    font-size: 0.82rem;
+}
+
+/* ---------- โครงสร้างหลัก ---------- */
 .container {
     position: relative;
     z-index: 10;
-    max-width: 1160px;
-    margin: 28px auto 48px;
-    padding: 0 20px;
     display: flex;
     flex-direction: column;
     gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 22px 48px;
 }
 
 .card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 24px;
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
     box-shadow: var(--shadow-sm);
-    transition: transform 0.2s, box-shadow 0.2s;
+    backdrop-filter: blur(12px);
 }
 
 .section-header {
@@ -285,411 +393,497 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 12px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
 }
 
 .section-header h2 {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.3rem;
 }
 
-.section-tag {
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    background: rgba(21, 128, 61, 0.14);
-    color: var(--accent);
-    border: 1px solid rgba(21, 128, 61, 0.28);
-    padding: 4px 10px;
+.section-chip {
+    padding: 3px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--green-soft);
     border-radius: 999px;
 }
 
-/* แดชบอร์ดสรุปผล */
+/* =========================================================================
+   Hero: ต้นคริสต์มาส 3D
+   ========================================================================= */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+        "copy  stage"
+        "panel stage";
+    grid-template-rows: auto 1fr;
+    gap: 22px 32px;
+    align-items: start;
+}
+
+.hero-copy {
+    grid-area: copy;
+    padding-top: 14px;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 1.2rem + 2.6vw, 3.3rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.hero-lead {
+    max-width: 34em;
+    margin-top: 16px;
+    font-size: 1.05rem;
+    color: var(--muted);
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 420px;
+    margin-top: 26px;
+}
+
+.cd-cell {
+    padding: 12px 6px 10px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.cd-cell b {
+    display: block;
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 500;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    color: var(--gold);
+}
+
+.cd-cell span {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.cd-caption {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* เวทีแสดงโมเดล 3D (เป็นฉากกลางคืนเสมอ ไม่เปลี่ยนตามธีม) */
+.stage {
+    grid-area: stage;
+    position: relative;
+    min-height: 560px;
+    height: 100%;
+    overflow: hidden;
+    user-select: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    background:
+        radial-gradient(1.5px 1.5px at 12% 14%, #ffffff, transparent),
+        radial-gradient(1px 1px at 26% 32%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 38% 9%, #ffffff, transparent),
+        radial-gradient(1px 1px at 52% 22%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 66% 12%, #ffffff, transparent),
+        radial-gradient(1px 1px at 78% 28%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 90% 16%, #ffffff, transparent),
+        radial-gradient(1px 1px at 8% 46%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1px 1px at 94% 44%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(120% 80% at 50% 108%, rgba(245, 198, 92, 0.24), transparent 55%),
+        radial-gradient(90% 60% at 18% 0%, rgba(90, 160, 255, 0.22), transparent 62%),
+        linear-gradient(180deg, #071a2c 0%, #082318 64%, #0b2f21 100%);
+}
+
+.tree-canvas-mount {
+    position: absolute;
+    inset: 0;
+}
+
+.tree3d-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y; /* ปัดแนวตั้งเพื่อเลื่อนหน้าได้ ปัดแนวนอนเพื่อหมุนต้นไม้ */
+    outline: none;
+}
+
+.tree3d-canvas.is-dragging {
+    cursor: grabbing;
+}
+
+.tree3d-canvas:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -6px;
+    border-radius: 28px;
+}
+
+.tree3d-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 8px;
+    padding: 24px;
+    text-align: center;
+    color: #f6f1e6;
+}
+
+.tree3d-fallback span {
+    font-size: 4rem;
+}
+
+.stage-pills {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.tree-pill {
+    padding: 4px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #f6f1e6;
+    background: rgba(6, 19, 15, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+}
+
+.stage-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(246, 241, 230, 0.62);
+    pointer-events: none;
+}
+
+/* แผงควบคุมต้นไม้ */
+.tree-panel {
+    grid-area: panel;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "actions actions"
+        "sliders dpad";
+    gap: 16px 18px;
+    align-items: center;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+}
+
+.panel-actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.panel-sliders {
+    grid-area: sliders;
+    display: grid;
+    gap: 12px;
+}
+
+.slider-row {
+    display: grid;
+    grid-template-columns: 2.6rem 3.6rem minmax(0, 1fr) 3.6rem;
+    align-items: center;
+    gap: 8px;
+}
+
+.slider-row label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.slider-row .mini-ctl {
+    padding-inline: 4px;
+}
+
+.zoom-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+
+.dpad {
+    grid-area: dpad;
+    display: grid;
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(2, 38px);
+    gap: 6px;
+}
+
+.dpad .mini-ctl {
+    padding: 0;
+}
+
+.dpad-up { grid-column: 2; grid-row: 1; }
+.dpad-left { grid-column: 1; grid-row: 2; }
+.dpad-down { grid-column: 2; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* =========================================================================
+   แดชบอร์ด
+   ========================================================================= */
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
 }
 
 .dash-item {
-    background: var(--arena-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
+    padding: 16px 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
 }
 
 .dash-label {
-    font-size: 0.82rem;
-    color: var(--sub-text);
-    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--muted);
 }
 
 .dash-value {
-    font-size: 1.15rem;
-    color: var(--primary);
-    font-weight: 800;
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--text);
 }
 
-/* Section ต้นคริสต์มาส 3D แยกต่างหาก */
-.showcase-stage {
-    position: relative;
-    height: 330px;
-    background:
-        radial-gradient(ellipse at 50% 82%, rgba(251, 191, 36, 0.14) 0%, transparent 24%),
-        linear-gradient(180deg, var(--arena-bg) 0%, var(--card-bg) 100%);
-    border: 1px solid var(--border-color);
-    border-radius: 18px;
-    perspective: 750px;
+.dash-bar {
+    display: block;
+    height: 6px;
+    margin-top: 8px;
     overflow: hidden;
-    user-select: none;
+    background: var(--border);
+    border-radius: 999px;
 }
 
-.showcase-stage::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 82%;
-    width: 190px;
-    height: 24px;
-    transform: translate(-50%, -50%) rotateX(72deg);
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0) 70%);
-    pointer-events: none;
+.dash-bar-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--gold));
+    border-radius: inherit;
+    transition: width 0.5s ease;
 }
 
-.showcase-top-bar {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    flex-wrap: wrap;
-}
-
-.tree3d-model {
-    position: absolute;
-    left: 50%;
-    top: 48%;
-    width: 132px;
-    height: 182px;
-    transform-style: preserve-3d;
-    transform: translate(-50%, -50%) rotateY(0deg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    cursor: grab;
-    z-index: 5;
-    touch-action: none;
-}
-
-.tree3d-model:active {
-    cursor: grabbing;
-}
-
-.t3d-star {
-    font-size: 2.05rem;
-    line-height: 1;
-    margin-bottom: -2px;
-    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 1));
-    z-index: 8;
-    transform: translateZ(18px);
-}
-
-.t3d-crown {
-    position: relative;
-    overflow: hidden;
-    transform-style: preserve-3d;
-    background:
-        radial-gradient(ellipse at 30% 20%, rgba(187, 247, 208, 0.82) 0 2%, transparent 3%),
-        radial-gradient(ellipse at 68% 35%, rgba(74, 222, 128, 0.52) 0 3%, transparent 4%),
-        linear-gradient(105deg, #052e16 0%, #166534 28%, #22c55e 48%, #15803d 72%, #052e16 100%);
-    border: 1px solid rgba(134, 239, 172, 0.38);
-    border-radius: 50% 50% 10% 10% / 18% 18% 82% 82%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-around;
-    padding: 0 10px 8px;
-    box-shadow:
-        inset 12px 0 18px rgba(5, 46, 22, 0.28),
-        inset -10px 0 16px rgba(5, 46, 22, 0.34),
-        0 10px 16px rgba(20, 83, 45, 0.28);
-}
-
-.t3d-crown::before,
-.t3d-crown::after {
-    content: "";
-    display: none;
-}
-
-.c-top {
-    width: 58px;
-    height: 40px;
-    z-index: 7;
-    margin-bottom: -2px;
-}
-
-.c-mid {
-    width: 88px;
-    height: 48px;
-    z-index: 6;
-    margin-top: -8px;
-}
-
-.c-bot {
-    width: 118px;
-    height: 56px;
-    z-index: 5;
-    margin-top: -10px;
-}
-
-.bulb {
-    position: relative;
-    z-index: 12;
-    font-size: 0.78rem;
-    line-height: 1;
-    opacity: 0.25;
-    transition: opacity 0.25s, transform 0.25s;
-}
-
-.tree3d-model.lights-on .bulb {
-    opacity: 1;
-    transform: translateZ(12px) scale(1.28);
-    filter: drop-shadow(0 0 7px #fef08a);
-}
-
-.b-red { color: #ff4d4d; }
-.b-gold { color: #fde047; }
-.b-green { color: #86efac; }
-.b-blue { color: #7dd3fc; }
-
-.t3d-trunk {
-    width: 28px;
-    height: 20px;
-    background: linear-gradient(90deg, #451a03, #92400e 45%, #78350f 70%, #451a03);
-    border: 1px solid #451a03;
-    border-radius: 0 0 8px 8px;
-    box-shadow: inset 5px 0 8px rgba(69, 26, 3, 0.5);
-}
-
-.t3d-base {
-    margin-top: 2px;
-    background: linear-gradient(180deg, #78350f, #451a03);
-    border: 2px solid var(--gold);
-    color: var(--gold);
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 2px 10px;
-    border-radius: 50%;
-    box-shadow: 0 7px 10px rgba(0, 0, 0, 0.35);
-}
-
-.showcase-bottom-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 8px;
-    z-index: 10;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 14px;
-    background: var(--card-bg);
-    border-top: 1px solid var(--border-color);
-    flex-wrap: wrap;
-}
-
-/* ปุ่มมาตรฐาน */
-button {
-    cursor: pointer;
-    border: none;
-    border-radius: 10px;
-    padding: 9px 16px;
-    font-weight: 600;
-    transition: transform 0.15s, background-color 0.2s, opacity 0.2s, box-shadow 0.2s;
-}
-
-button:active:not(:disabled) {
-    transform: scale(0.97);
-}
-
-.btn-primary {
-    background: linear-gradient(135deg, var(--primary), #dc2626);
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
-}
-
-.btn-primary:hover:not(:disabled) {
-    background: linear-gradient(135deg, var(--primary-hover), #b91c1c);
-}
-
-.btn-outline {
-    background: var(--arena-bg);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
-}
-
-.btn-outline:hover {
-    border-color: var(--gold);
-    color: var(--gold);
-}
-
-.btn-full {
-    width: 100%;
-    padding: 12px;
-    font-size: 1rem;
-}
-
-/* ฟังก์ชันที่ 2: ร้านค้าและตะกร้า */
+/* =========================================================================
+   ร้านค้าและตะกร้า
+   ========================================================================= */
 .shop-layout {
     display: grid;
-    grid-template-columns: 2.3fr 1fr;
-    gap: 22px;
+    grid-template-columns: minmax(0, 2.4fr) minmax(260px, 1fr);
+    gap: 24px;
     align-items: start;
 }
 
 .product-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
 }
 
 .product-card {
-    background: var(--arena-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 14px;
-    text-align: center;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    gap: 10px;
+    padding: 12px 12px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--gold);
+    transform: translateY(-3px);
+    border-color: rgba(245, 198, 92, 0.55);
+    box-shadow: var(--shadow-sm);
 }
 
 .product-img-wrap {
-    width: 100%;
-    height: 132px;
-    border-radius: 12px;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border-radius: 12px;
+    background: var(--surface);
 }
 
 .product-img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 0.35s ease;
 }
 
 .product-card:hover .product-img {
-    transform: scale(1.06);
+    transform: scale(1.05);
 }
 
-.product-card h4 {
-    font-size: 1rem;
-    margin-bottom: 4px;
+.product-name {
+    font-size: 1.02rem;
+    padding-inline: 4px;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding-inline: 4px;
 }
 
 .product-stock {
-    font-size: 0.78rem;
-    color: var(--sub-text);
-    margin-bottom: 4px;
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+.product-stock.low {
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.product-stock.out {
+    font-weight: 600;
+    color: var(--danger);
 }
 
 .product-price {
-    color: var(--accent);
-    font-weight: 800;
-    font-size: 1.15rem;
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--green);
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    margin-top: auto;
 }
 
 .cart-box {
-    background: var(--arena-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 18px;
+    position: sticky;
+    top: 92px;
     display: flex;
     flex-direction: column;
-    position: sticky;
-    top: 90px;
+    padding: 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
 }
 
 .cart-header h3 {
+    padding-bottom: 12px;
     font-size: 1.05rem;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border);
 }
 
 .cart-list {
-    list-style: none;
-    margin: 12px 0;
     min-height: 120px;
-    max-height: 280px;
+    max-height: 300px;
+    margin: 10px 0;
     overflow-y: auto;
+    list-style: none;
 }
 
 .empty-cart-msg {
-    color: var(--sub-text);
+    padding: 34px 10px;
     text-align: center;
-    padding: 36px 10px;
     font-size: 0.9rem;
+    color: var(--muted);
 }
 
 .cart-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 8px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border-color);
+    padding: 9px 0;
     font-size: 0.9rem;
+    border-bottom: 1px dashed var(--border);
+}
+
+.cart-item-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-price {
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--green);
 }
 
 .btn-remove {
-    background: transparent;
-    color: var(--sub-text);
     padding: 4px 8px;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     line-height: 1;
+    color: var(--muted);
+    background: transparent;
     border-radius: 8px;
 }
 
 .btn-remove:hover {
-    background: rgba(220, 38, 38, 0.12);
     color: var(--danger);
+    background: var(--accent-soft);
 }
 
 .cart-total {
-    border-top: 2px solid var(--border-color);
-    padding-top: 12px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font-size: 1.15rem;
+    align-items: baseline;
+    padding-top: 12px;
+    font-size: 1rem;
+    border-top: 2px solid var(--border);
 }
 
 .cart-total strong {
-    color: var(--primary);
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--gold);
 }
 
-/* ฟังก์ชันที่ 3: UI โซนเกม */
+/* =========================================================================
+   มินิเกม
+   ========================================================================= */
 .game-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -698,103 +892,107 @@ button:active:not(:disabled) {
 }
 
 .tab-btn {
-    background: var(--arena-bg);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
     padding: 8px 14px;
-    font-size: 0.85rem;
+    font-size: 0.86rem;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     border-radius: 999px;
 }
 
+.tab-btn:hover {
+    border-color: var(--border-strong);
+}
+
 .tab-btn.active {
-    background: linear-gradient(135deg, #15803d, #166534);
     color: #ffffff;
-    border-color: #15803d;
-    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+    background: linear-gradient(180deg, #23a361, #12703f);
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(18, 112, 63, 0.35);
 }
 
 .game-hud-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--arena-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: 10px 14px;
-    margin-bottom: 16px;
     flex-wrap: wrap;
     gap: 10px;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
 }
 
 .hud-pill {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    padding: 6px 14px;
+    padding: 5px 14px;
+    font-size: 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 999px;
-    font-size: 0.92rem;
 }
 
 .game-arena {
     position: relative;
-    height: 360px;
-    background: linear-gradient(180deg, var(--arena-bg) 0%, var(--card-bg) 100%);
-    border: 1px solid var(--border-color);
-    border-radius: 18px;
+    height: 480px;
     overflow: hidden;
-    box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.06);
+    background: var(--field-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.14);
 }
 
 .mini-panel {
     position: relative;
-    width: 100%;
-    height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 14px;
+    width: 100%;
+    height: 100%;
     padding: 18px;
     text-align: center;
 }
 
 .panel-desc {
-    font-size: 0.95rem;
-    color: var(--sub-text);
     max-width: 560px;
+    font-size: 0.95rem;
+    color: var(--muted);
 }
 
 .target-btn {
     position: absolute;
     top: 150px;
     left: 200px;
-    background: linear-gradient(135deg, var(--danger), #991b1b);
-    color: #ffffff;
-    border: 2px solid var(--gold);
     padding: 11px 22px;
-    border-radius: 999px;
     font-size: 1rem;
-    box-shadow: 0 8px 18px rgba(220, 38, 38, 0.3);
+    color: #ffffff;
+    background: linear-gradient(180deg, #ee4a63, #991b1b);
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    box-shadow: 0 8px 18px rgba(220, 38, 38, 0.35);
 }
 
 .target-btn:disabled {
-    background: #94a3b8;
+    color: rgba(255, 255, 255, 0.75);
+    background: #5c6b64;
     border-color: transparent;
     box-shadow: none;
-    cursor: not-allowed;
 }
 
 /* เกมที่ 2 */
 .sleigh-track {
     position: relative;
+    display: flex;
+    align-items: center;
     width: 100%;
     max-width: 440px;
     height: 36px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
     overflow: hidden;
-    display: flex;
-    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
 }
 
 .sleigh-fill {
@@ -811,109 +1009,103 @@ button:active:not(:disabled) {
 }
 
 .big-counter {
+    font-family: 'Mitr', sans-serif;
     font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--primary);
+    font-weight: 500;
+    color: var(--accent);
 }
 
 /* เกมที่ 3 */
 .music-sheet {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 10px 16px;
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--accent);
     min-width: 240px;
+    padding: 10px 18px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
 .music-notes-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
     justify-content: center;
+    gap: 10px;
 }
 
 .note-btn {
-    background: var(--card-bg);
-    color: var(--text-color);
-    border: 2px solid var(--border-color);
     padding: 12px 16px;
-    border-radius: 14px;
     font-size: 0.95rem;
     font-weight: 700;
+    color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--border-strong);
+    border-radius: 14px;
 }
 
 .note-btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
+    opacity: 0.5;
 }
 
 .note-btn.cue-note {
-    background: rgba(251, 191, 36, 0.25);
+    background: var(--gold-soft);
     border-color: var(--gold);
-    box-shadow: 0 0 18px rgba(251, 191, 36, 0.65);
+    box-shadow: 0 0 18px rgba(245, 198, 92, 0.5);
     transform: translateY(-4px);
 }
 
 /* เกมที่ 4 */
-.glide-dot {
+.glide-dot,
+.hazard-dot {
     position: absolute;
+    display: grid;
+    place-items: center;
     width: 44px;
     height: 44px;
     border-radius: 50%;
+}
+
+.glide-dot {
+    font-size: 1.25rem;
+    cursor: crosshair;
     background: linear-gradient(135deg, #fbbf24, #d97706);
     border: 2px solid #ffffff;
     box-shadow: 0 0 18px rgba(245, 158, 11, 0.65);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    cursor: crosshair;
 }
 
 .hazard-dot {
-    position: absolute;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: not-allowed;
     background: linear-gradient(135deg, #dc2626, #7f1d1d);
     border: 2px solid #fecaca;
     box-shadow: 0 0 16px rgba(220, 38, 38, 0.65);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    cursor: not-allowed;
 }
 
 /* เกมที่ 5 */
 .memory-pad {
     display: grid;
     grid-template-columns: repeat(2, minmax(120px, 160px));
-    gap: 12px;
     justify-content: center;
+    gap: 12px;
 }
 
 .memory-btn {
-    background: var(--card-bg);
-    color: var(--text-color);
-    border: 2px solid var(--border-color);
     padding: 14px 18px;
-    border-radius: 14px;
     font-size: 1rem;
     font-weight: 700;
+    color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--border-strong);
+    border-radius: 14px;
 }
 
 .memory-btn:disabled {
     opacity: 0.65;
-    cursor: not-allowed;
 }
 
 .memory-btn.active-tone {
-    background: var(--pad-color, #fbbf24);
     color: #ffffff;
+    background: var(--pad-color, #fbbf24);
     border-color: #ffffff;
     box-shadow: 0 0 22px var(--pad-color, #fbbf24);
     transform: scale(1.05);
@@ -922,285 +1114,164 @@ button:active:not(:disabled) {
 /* เกมที่ 6 */
 .guess-controls {
     display: flex;
-    gap: 10px;
-    align-items: center;
-    justify-content: center;
     flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
 
 .guess-input {
     width: 130px;
     padding: 10px 14px;
-    border: 2px solid var(--border-color);
-    border-radius: 12px;
-    background: var(--card-bg);
-    color: var(--text-color);
     font-size: 1rem;
     font-weight: 700;
     text-align: center;
+    color: var(--text);
+    background: var(--field-bg);
+    border: 2px solid var(--border-strong);
+    border-radius: 12px;
 }
 
 .guess-hint {
     padding: 10px 18px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    font-weight: 700;
     font-size: 0.95rem;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
 .guess-hint.hint-high {
-    background: rgba(220, 38, 38, 0.14);
-    border-color: var(--danger);
     color: var(--danger);
+    background: var(--accent-soft);
+    border-color: var(--danger);
 }
 
 .guess-hint.hint-low {
-    background: rgba(217, 119, 6, 0.15);
-    border-color: var(--gold);
     color: var(--gold);
+    background: var(--gold-soft);
+    border-color: var(--gold);
 }
 
 .guess-hint.hint-win {
-    background: rgba(21, 128, 61, 0.18);
-    border-color: var(--accent);
-    color: var(--accent);
+    color: var(--green);
+    background: var(--green-soft);
+    border-color: var(--green);
 }
 
-/* เกมที่ 7: ต้นคริสต์มาสในสนามเกม */
+/* เกมที่ 7: ต้นคริสต์มาส 3D ในสนามเกม (ฉากกลางคืนเหมือน Hero) */
 .tree360-stage {
     position: relative;
+    display: flex;
+    flex-direction: column;
     width: 100%;
     height: 100%;
-    perspective: 700px;
-    overflow: hidden;
     user-select: none;
-    background: radial-gradient(ellipse at 50% 78%, rgba(251, 191, 36, 0.12) 0%, transparent 22%);
-}
-
-.tree360-stage::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 77%;
-    width: 170px;
-    height: 22px;
-    transform: translate(-50%, -50%) rotateX(72deg);
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0) 70%);
-    pointer-events: none;
+    background:
+        radial-gradient(1.5px 1.5px at 10% 20%, #ffffff, transparent),
+        radial-gradient(1px 1px at 30% 12%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 58% 18%, #ffffff, transparent),
+        radial-gradient(1px 1px at 84% 14%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 93% 38%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(110% 70% at 50% 110%, rgba(245, 198, 92, 0.2), transparent 55%),
+        linear-gradient(180deg, #071a2c 0%, #082318 70%, #0b2f21 100%);
 }
 
 .tree360-hud {
     position: relative;
-    z-index: 10;
+    z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 10px 14px;
-    flex-wrap: wrap;
-}
-
-.tree-pill {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 700;
 }
 
 .mission-pill {
-    border-color: var(--gold);
-    color: var(--gold);
+    color: #ffd96e;
+    border-color: rgba(245, 198, 92, 0.55);
 }
 
 .tree-action-btn {
-    padding: 6px 14px;
-    font-size: 0.85rem;
+    padding: 6px 16px;
+    font-size: 0.86rem;
 }
 
 .tree360-rig {
-    position: absolute;
-    left: 50%;
-    top: 48%;
-    width: 120px;
-    height: 168px;
-    transform-style: preserve-3d;
-    transform: translate(-50%, -50%) rotateY(0deg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    cursor: grab;
-    z-index: 5;
-    touch-action: none;
-}
-
-.tree360-rig:active {
-    cursor: grabbing;
-}
-
-.tree-star-top {
-    font-size: 1.9rem;
-    line-height: 1;
-    margin-bottom: -2px;
-    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 1));
-    z-index: 8;
-    transform: translateZ(16px);
-}
-
-.tree-tier {
     position: relative;
-    overflow: hidden;
-    transform-style: preserve-3d;
-    background:
-        radial-gradient(ellipse at 30% 20%, rgba(187, 247, 208, 0.72) 0 2%, transparent 3%),
-        radial-gradient(ellipse at 68% 35%, rgba(74, 222, 128, 0.46) 0 3%, transparent 4%),
-        linear-gradient(105deg, #052e16 0%, #166534 28%, #22c55e 48%, #15803d 72%, #052e16 100%);
-    border: 1px solid rgba(134, 239, 172, 0.36);
-    border-radius: 50% 50% 10% 10% / 18% 18% 82% 82%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-around;
-    padding: 0 9px 7px;
-    box-shadow:
-        inset 10px 0 16px rgba(5, 46, 22, 0.28),
-        inset -9px 0 14px rgba(5, 46, 22, 0.34),
-        0 9px 14px rgba(20, 83, 45, 0.28);
-}
-
-.tree-tier::before,
-.tree-tier::after {
-    content: "";
-    display: none;
-}
-
-.tier-1 {
-    width: 54px;
-    height: 36px;
-    z-index: 7;
-    margin-bottom: -2px;
-}
-
-.tier-2 {
-    width: 80px;
-    height: 44px;
-    z-index: 6;
-    margin-top: -8px;
-}
-
-.tier-3 {
-    width: 108px;
-    height: 50px;
-    z-index: 5;
-    margin-top: -10px;
-}
-
-.tree-light {
-    position: relative;
-    z-index: 12;
-    font-size: 0.72rem;
-    line-height: 1;
-    opacity: 0.35;
-    transition: opacity 0.2s, transform 0.2s;
-}
-
-.tree-light.lit-bulb {
-    opacity: 1;
-    transform: translateZ(12px) scale(1.28);
-    filter: drop-shadow(0 0 7px #fef08a);
-}
-
-.l-red { color: #ff4d4d; }
-.l-gold { color: #fde047; }
-.l-green { color: #86efac; }
-.l-blue { color: #7dd3fc; }
-
-.tree-trunk {
-    width: 26px;
-    height: 20px;
-    background: linear-gradient(90deg, #451a03, #92400e 45%, #78350f 70%, #451a03);
-    border: 1px solid #451a03;
-    border-radius: 0 0 7px 7px;
-}
-
-.tree-pedestal {
-    margin-top: 2px;
-    background: linear-gradient(180deg, #78350f, #451a03);
-    border: 2px solid var(--gold);
-    color: var(--gold);
-    font-size: 0.7rem;
-    font-weight: 800;
-    padding: 2px 9px;
-    border-radius: 50%;
-    box-shadow: 0 7px 10px rgba(0, 0, 0, 0.35);
+    flex: 1;
+    min-height: 0;
 }
 
 .tree360-controls {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 8px;
-    z-index: 10;
+    position: relative;
+    z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    padding: 6px 14px;
-    background: var(--card-bg);
-    border-top: 1px solid var(--border-color);
     flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 14px;
+    background: rgba(6, 19, 15, 0.72);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tree360-controls .btn-outline {
+    color: #f6f1e6;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.tree360-controls .btn-outline:hover:not(:disabled) {
+    color: #ffd96e;
+    border-color: #ffd96e;
+    background: rgba(255, 217, 110, 0.12);
 }
 
 .move-pad,
 .rotate-pad {
     display: flex;
     align-items: center;
-    gap: 6px;
     flex-wrap: wrap;
-}
-
-.mini-ctl {
-    padding: 5px 10px;
-    font-size: 0.78rem;
+    gap: 6px;
 }
 
 .rotate-pad input[type="range"] {
-    width: 110px;
-    accent-color: var(--primary);
-    cursor: pointer;
+    width: 120px;
 }
 
 .game-result {
-    margin-top: 12px;
+    min-height: 26px;
+    margin-top: 14px;
     font-weight: 700;
-    color: var(--accent);
     text-align: center;
-    min-height: 24px;
+    color: var(--green);
 }
 
 .game-result.lose-text {
     color: var(--danger);
 }
 
-/* ฟังก์ชันที่ 4 & 5: แบบฟอร์มและโน้ต */
+/* =========================================================================
+   แบบสอบถามและสมุดบันทึก
+   ========================================================================= */
 .bottom-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
 }
 
 .form-group {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
-.form-group label {
+.form-group label,
+.field-label {
     display: block;
     margin-bottom: 6px;
-    font-weight: 600;
     font-size: 0.92rem;
+    font-weight: 600;
 }
 
 .req {
@@ -1211,89 +1282,222 @@ button:active:not(:disabled) {
 .form-group input[type="email"],
 textarea {
     width: 100%;
-    padding: 10px 14px;
-    border: 2px solid var(--border-color);
-    border-radius: 12px;
-    background: var(--arena-bg);
-    color: var(--text-color);
+    padding: 11px 14px;
     font-size: 0.95rem;
+    color: var(--text);
+    background: var(--field-bg);
+    border: 2px solid var(--border);
+    border-radius: 12px;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    resize: vertical;
+    line-height: 1.6;
 }
 
 .form-group input[type="text"]:focus,
 .form-group input[type="email"]:focus,
 textarea:focus {
-    border-color: var(--primary);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px var(--gold-soft);
+}
+
+.is-invalid,
+.form-group input.is-invalid,
+.modal-box input.is-invalid {
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .radio-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
-    padding: 8px 12px;
-    background: var(--arena-bg);
+    gap: 8px;
+    padding: 6px;
     border: 2px solid transparent;
-    border-radius: 12px;
+    border-radius: 14px;
 }
 
 .radio-options label {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 0;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 14px;
     font-weight: 500;
     cursor: pointer;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.radio-options label:hover {
+    border-color: var(--border-strong);
+}
+
+.radio-options label:has(input:checked) {
+    color: var(--green);
+    background: var(--green-soft);
+    border-color: var(--green);
+}
+
+.radio-options input {
+    accent-color: var(--green);
 }
 
 .error-text {
+    min-height: 22px;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
     color: var(--danger);
-    font-size: 0.85rem;
-    margin-bottom: 10px;
-    min-height: 20px;
 }
 
 .summary-box {
-    background: rgba(21, 128, 61, 0.12);
-    border: 1px solid var(--accent);
-    padding: 18px;
-    border-radius: 14px;
+    display: grid;
+    gap: 6px;
+    padding: 20px;
+    background: var(--green-soft);
+    border: 1px solid var(--green);
+    border-radius: 16px;
 }
 
 .summary-box h3 {
-    color: var(--accent);
-    margin-bottom: 8px;
+    margin-bottom: 4px;
+    color: var(--green);
+}
+
+.summary-box .btn-outline {
+    justify-self: start;
+    margin-top: 10px;
 }
 
 .sub-text {
-    color: var(--sub-text);
-    font-size: 0.9rem;
     margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--muted);
 }
 
 .char-counter {
+    margin-top: 8px;
     text-align: right;
     font-size: 0.85rem;
-    margin-top: 8px;
-    color: var(--sub-text);
+    color: var(--muted);
 }
 
-/* ย้าย .hidden ไว้ท้ายสุดเพื่อให้ซ่อน element ที่ใช้ flex ได้แน่นอน */
+.char-counter.over-limit {
+    font-weight: 700;
+    color: var(--danger);
+}
+
+/* ---------- Toast / Footer / noscript ---------- */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 900;
+    max-width: calc(100% - 32px);
+    padding: 11px 20px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #f6f1e6;
+    text-align: center;
+    background: rgba(7, 24, 18, 0.94);
+    border: 1px solid rgba(245, 198, 92, 0.5);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 14px);
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.site-footer {
+    position: relative;
+    z-index: 10;
+    padding: 6px 20px 36px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.noscript-msg {
+    position: relative;
+    z-index: 10;
+    padding: 14px;
+    text-align: center;
+    color: #ffffff;
+    background: var(--accent-2);
+}
+
+/* ซ่อน element ที่ใช้ flex/grid ได้แน่นอน (ต้องอยู่ท้ายสุด) */
 .hidden {
     display: none !important;
 }
 
+/* =========================================================================
+   Responsive
+   ========================================================================= */
+@media (max-width: 1100px) {
+    .navbar {
+        padding-inline: 18px;
+    }
+
+    .top-nav-bar {
+        order: 3;
+        flex: 1 1 100%;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+
+    .top-nav-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-controls {
+        margin-left: auto;
+    }
+
+    html {
+        scroll-padding-top: 130px;
+    }
+}
+
 @media (max-width: 980px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "copy"
+            "stage"
+            "panel";
+        grid-template-rows: auto;
+    }
+
+    .stage {
+        height: 520px;
+        min-height: 0;
+    }
+
     .product-grid,
     .dashboard-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 820px) {
     .shop-layout,
     .bottom-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .cart-box {
@@ -1301,13 +1505,71 @@ textarea:focus {
     }
 
     .game-arena {
-        height: 410px;
+        height: 540px;
     }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
+    .container {
+        padding: 18px 14px 36px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .stage {
+        height: 460px;
+        border-radius: 24px;
+    }
+
     .product-grid,
     .dashboard-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tree-panel {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "actions"
+            "sliders"
+            "dpad";
+    }
+
+    .dpad {
+        justify-self: center;
+    }
+
+    .brand h1 {
+        font-size: 1rem;
+    }
+
+    .clock-box {
+        display: none;
+    }
+
+    .countdown {
+        gap: 8px;
+    }
+
+    .cd-cell b {
+        font-size: 1.5rem;
+    }
+}
+
+/* ผู้ใช้ที่ตั้งค่าลดการเคลื่อนไหวในระบบ */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .snowfall-layer {
+        display: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
     }
 }

@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IT Gadget & Fun Hub — ร้านของขวัญไอที มินิเกม และต้นคริสต์มาส 3 มิติที่ลากหมุนได้ 360°">
+    <meta name="theme-color" content="#07140f">
     <title>IT Gadget & Fun Hub — Christmas Edition</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark-theme">
@@ -11,29 +17,31 @@
     <!-- เอฟเฟกต์หิมะตกทั่วหน้าเว็บ -->
     <div id="snowfallLayer" class="snowfall-layer" aria-hidden="true"></div>
 
-    <!-- ฟังก์ชันที่ 1: Modal รับชื่อผู้ใช้งานเมื่อเปิดเว็บ -->
-    <div id="welcomeModal" class="modal-overlay">
+    <!-- Modal รับชื่อผู้ใช้งานเมื่อเปิดเว็บ -->
+    <div id="welcomeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
         <div class="modal-box">
-            <div class="modal-badge">🎄 MERRY CHRISTMAS PORTAL</div>
-            <h2>🎅 ยินดีต้อนรับสู่ IT Gadget & Fun Hub</h2>
-            <p>กรุณาระบุชื่อของคุณเพื่อเริ่มต้นใช้งานระบบต้อนรับเทศกาลคริสต์มาส</p>
-            <input type="text" id="userName" placeholder="กรอกชื่อของคุณ เช่น สมชาย...">
-            <p id="loginError" class="error-text"></p>
+            <div class="modal-badge">🎄 Merry Christmas</div>
+            <h2 id="welcomeTitle">ยินดีต้อนรับสู่ IT Gadget &amp; Fun Hub</h2>
+            <p>บอกชื่อของคุณหน่อย แล้วเข้าไปดูต้นคริสต์มาส 3D ได้เลย</p>
+            <label class="visually-hidden" for="userName">ชื่อของคุณ</label>
+            <input type="text" id="userName" placeholder="เช่น สมชาย" autocomplete="given-name">
+            <p id="loginError" class="error-text" role="alert"></p>
             <button type="button" id="loginBtn" class="btn-primary btn-full">เข้าสู่ระบบ</button>
         </div>
     </div>
 
-    <!-- แถบเมนูด้านบน (Navbar) พร้อมแถบเมนูแนวนอนเรียงจากซ้ายไปขวา -->
+    <!-- แถบเมนูด้านบน -->
     <header class="navbar">
         <div class="brand">
-            <div class="brand-icon">🎄</div>
-            <div>
-                <h1>IT Gadget & Fun Hub</h1>
+            <div class="brand-icon" aria-hidden="true">🎄</div>
+            <div class="brand-text">
+                <h1>IT Gadget &amp; Fun Hub</h1>
                 <span id="welcomeText" class="welcome-badge">ยินดีต้อนรับ ผู้เยี่ยมชม</span>
             </div>
         </div>
 
         <nav class="top-nav-bar" aria-label="เมนูหลัก">
+            <a href="#tree3dSection" class="nav-link">🌲 ต้นคริสต์มาส 3D</a>
             <a href="#dashboardSection" class="nav-link">📊 แดชบอร์ด</a>
             <a href="#shopSection" class="nav-link">🎁 ร้านค้า</a>
             <a href="#gameSection" class="nav-link">🎮 มินิเกม</a>
@@ -42,19 +50,73 @@
         </nav>
 
         <div class="nav-controls">
-            <div id="digitalClock" class="clock-box">00:00:00</div>
-            <button type="button" id="themeToggleBtn" class="btn-outline">☀️ ธีมสว่าง</button>
+            <div id="digitalClock" class="clock-box" aria-label="เวลาปัจจุบัน">00:00:00</div>
+            <button type="button" id="themeToggleBtn" class="btn-outline" aria-pressed="false">☀️ ธีมสว่าง</button>
         </div>
     </header>
 
-    <!-- พื้นที่เนื้อหาหลัก -->
     <main class="container">
 
-        <!-- ฟังก์ชันที่ 5: แดชบอร์ดสรุปผลแบบเรียลไทม์ -->
-        <section id="dashboardSection" class="card section-dashboard">
+        <!-- ต้นคริสต์มาส 3D (จุดเด่นของหน้า) -->
+        <section id="tree3dSection" class="hero" aria-labelledby="heroTitle">
+            <div class="hero-copy">
+                <h2 id="heroTitle" class="hero-title">ต้นคริสต์มาส 3 มิติ<br>ลากหมุนดูได้รอบทิศ</h2>
+                <p class="hero-lead">เปิดไฟ ซูมเข้า-ออก หรือเลื่อนต้นไม้ไปวางตรงไหนก็ได้ แล้วไปเลือกของขวัญไอทีกลับบ้านต่อ</p>
+
+                <div class="countdown" role="timer" aria-label="นับถอยหลังสู่วันคริสต์มาส">
+                    <div class="cd-cell"><b id="cdDays">00</b><span>วัน</span></div>
+                    <div class="cd-cell"><b id="cdHours">00</b><span>ชั่วโมง</span></div>
+                    <div class="cd-cell"><b id="cdMins">00</b><span>นาที</span></div>
+                    <div class="cd-cell"><b id="cdSecs">00</b><span>วินาที</span></div>
+                </div>
+                <p id="cdCaption" class="cd-caption">นับถอยหลังสู่วันที่ 25 ธันวาคม</p>
+            </div>
+
+            <div class="stage" id="showcaseStage">
+                <div id="showcaseTree" class="tree-canvas-mount"></div>
+                <div class="stage-pills">
+                    <span id="showcaseAngleLabel" class="tree-pill">🔄 มุมมอง 0°</span>
+                    <span id="showcasePosLabel" class="tree-pill">📍 ตำแหน่ง (0, 0)</span>
+                </div>
+                <p class="stage-hint" aria-hidden="true">ลากซ้าย-ขวาเพื่อหมุน</p>
+            </div>
+
+            <div class="tree-panel" role="group" aria-label="แผงควบคุมต้นคริสต์มาส 3D">
+                <div class="panel-actions">
+                    <button type="button" id="showcaseLightsBtn" class="btn-outline" aria-pressed="true">✨ ไฟประดับ: เปิด</button>
+                    <button type="button" id="showcaseAutoBtn" class="btn-outline" aria-pressed="false">🔁 หมุนอัตโนมัติ</button>
+                    <button type="button" id="showcaseResetBtn" class="btn-outline">↺ รีเซ็ต</button>
+                </div>
+
+                <div class="panel-sliders">
+                    <div class="slider-row">
+                        <label for="showcaseAngleSlider">หมุน</label>
+                        <button type="button" class="btn-outline mini-ctl" data-sc-rot="-30" aria-label="หมุนซ้าย 30 องศา">-30°</button>
+                        <input type="range" id="showcaseAngleSlider" min="0" max="360" value="0">
+                        <button type="button" class="btn-outline mini-ctl" data-sc-rot="30" aria-label="หมุนขวา 30 องศา">+30°</button>
+                    </div>
+                    <div class="slider-row">
+                        <label for="showcaseZoomSlider">ซูม</label>
+                        <span class="slider-spacer" aria-hidden="true"></span>
+                        <input type="range" id="showcaseZoomSlider" min="60" max="170" value="100">
+                        <output id="showcaseZoomValue" for="showcaseZoomSlider" class="zoom-value">100%</output>
+                    </div>
+                </div>
+
+                <div class="dpad" role="group" aria-label="เลื่อนตำแหน่งต้นไม้">
+                    <button type="button" class="btn-outline mini-ctl dpad-up" data-sc-move="up" aria-label="เลื่อนขึ้น">▲</button>
+                    <button type="button" class="btn-outline mini-ctl dpad-left" data-sc-move="left" aria-label="เลื่อนซ้าย">◀</button>
+                    <button type="button" class="btn-outline mini-ctl dpad-down" data-sc-move="down" aria-label="เลื่อนลง">▼</button>
+                    <button type="button" class="btn-outline mini-ctl dpad-right" data-sc-move="right" aria-label="เลื่อนขวา">▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- แดชบอร์ดสรุปผลแบบเรียลไทม์ -->
+        <section id="dashboardSection" class="card section-dashboard" aria-labelledby="dashTitle">
             <div class="section-header">
-                <h2>📊 แดชบอร์ดสรุปผลภาพรวม (Live Dashboard)</h2>
-                <span class="section-tag">OVERVIEW</span>
+                <h2 id="dashTitle">📊 สรุปภาพรวมของคุณ</h2>
+                <span class="section-chip">อัปเดตทันที</span>
             </div>
             <div class="dashboard-grid">
                 <div class="dash-item">
@@ -67,7 +129,8 @@
                 </div>
                 <div class="dash-item">
                     <span class="dash-label">ด่านมินิเกมที่ผ่าน</span>
-                    <strong id="dashClearedGames" class="dash-value">0 / 6 ด่าน</strong>
+                    <strong id="dashClearedGames" class="dash-value">0 / 7 ด่าน</strong>
+                    <span class="dash-bar" aria-hidden="true"><span id="dashGameFill" class="dash-bar-fill"></span></span>
                 </div>
                 <div class="dash-item">
                     <span class="dash-label">สถานะแบบสอบถาม</span>
@@ -76,20 +139,20 @@
             </div>
         </section>
 
-        <!-- ฟังก์ชันที่ 2: ระบบหน้าร้านขายสินค้าไอที & ตะกร้าสินค้า (6 ชิ้น) -->
-        <section id="shopSection" class="card section-shop">
+        <!-- ระบบหน้าร้านขายสินค้าไอที & ตะกร้าสินค้า -->
+        <section id="shopSection" class="card section-shop" aria-labelledby="shopTitle">
             <div class="section-header">
-                <h2>🎁 1. ร้านค้าสินค้าไอทีเทศกาลคริสต์มาส (6 รายการ)</h2>
-                <span class="section-tag">HOLIDAY GEAR</span>
+                <h2 id="shopTitle">🎁 ร้านค้าสินค้าไอทีเทศกาลคริสต์มาส</h2>
+                <span class="section-chip">6 รายการ</span>
             </div>
             <div class="shop-layout">
                 <div id="productList" class="product-grid"></div>
 
-                <aside class="cart-box">
+                <aside class="cart-box" aria-label="ตะกร้าสินค้า">
                     <div class="cart-header">
                         <h3>🎄 ตะกร้าของขวัญของคุณ</h3>
                     </div>
-                    <ul id="cart" class="cart-list">
+                    <ul id="cart" class="cart-list" aria-live="polite">
                         <li class="empty-cart-msg">ยังไม่มีสินค้าในตะกร้า</li>
                     </ul>
                     <div class="cart-total">
@@ -100,20 +163,21 @@
             </div>
         </section>
 
-        <!-- ฟังก์ชันที่ 3: โซนมินิเกมทดสอบอุปกรณ์ไอที -->
-        <section id="gameSection" class="card section-game">
+        <!-- โซนมินิเกมทดสอบอุปกรณ์ + เกมต้นคริสต์มาส 3D -->
+        <section id="gameSection" class="card section-game" aria-labelledby="gameTitle">
             <div class="section-header">
-                <h2>🎮 2. โซนทดสอบอุปกรณ์ไอทีและมินิเกม (6 เกม)</h2>
-                <span class="section-tag">WIN OR LOSE</span>
+                <h2 id="gameTitle">🎮 โซนทดสอบอุปกรณ์ไอทีและมินิเกม</h2>
+                <span class="section-chip">7 เกม</span>
             </div>
 
-            <div class="game-tabs" id="gameTabs">
-                <button type="button" class="tab-btn active" data-game="clicker">🖱️ 1. ยิงกล่องของขวัญ</button>
-                <button type="button" class="tab-btn" data-game="keyboard">⌨️ 2. รัวสเปซบาร์สู้แรงดัน</button>
-                <button type="button" class="tab-btn" data-game="music">🎵 3. โน้ตเพลงคริสต์มาส</button>
-                <button type="button" class="tab-btn" data-game="glide">🖥️ 4. กวาดหิมะเก็บดาว</button>
-                <button type="button" class="tab-btn" data-game="memory">🔔 5. จำลำดับเสียงและปุ่ม</button>
-                <button type="button" class="tab-btn" data-game="guess">🔢 6. ทายเลข 1–50</button>
+            <div class="game-tabs" id="gameTabs" role="tablist" aria-label="เลือกเกม">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-game="clicker">🖱️ ยิงกล่องของขวัญ</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-game="keyboard">⌨️ รัวสเปซบาร์สู้แรงดัน</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-game="music">🎵 โน้ตเพลงคริสต์มาส</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-game="glide">🖥️ กวาดหิมะเก็บดาว</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-game="memory">🔔 จำลำดับเสียงและปุ่ม</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-game="guess">🔢 ทายเลข 1–50</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-game="tree360">🎄 ต้นไม้ 3D ประดับไฟ</button>
             </div>
 
             <div class="game-hud-bar">
@@ -123,15 +187,15 @@
                 <button type="button" id="startGameBtn" class="btn-primary">▶ เริ่มทดสอบ</button>
             </div>
 
-            <!-- สนามเล่นเกม (แสดงทีละเกม ไม่ซ้อนกัน) -->
+            <!-- สนามเล่นเกม (แสดงทีละเกม) -->
             <div id="gameArena" class="game-arena">
-                <!-- เกมที่ 1: ยิงกล่องของขวัญ -->
+                <!-- เกมที่ 1 -->
                 <div id="clickerGameBox" class="mini-panel">
                     <p class="panel-desc">คลิกกล่องของขวัญให้ครบ 15 ครั้ง (คลิกพลาดในสนามเกิน 3 ครั้ง = แพ้!)</p>
                     <button type="button" id="targetBtn" class="target-btn" disabled>🎁 คลิกเลย!</button>
                 </div>
 
-                <!-- เกมที่ 2: รัวสเปซบาร์สู้แรงดัน -->
+                <!-- เกมที่ 2 -->
                 <div id="keyGameBox" class="mini-panel hidden">
                     <p class="panel-desc">กด <strong>SPACEBAR</strong> รัวๆ สู้แรงดันลมหนาวให้ถึง 100% (ระวัง! แรงดันจะดันถอยหลังตลอดเวลา)</p>
                     <div class="sleigh-track">
@@ -141,7 +205,7 @@
                     <div id="keyPressCount" class="big-counter">แรงดันปัจจุบัน: 25%</div>
                 </div>
 
-                <!-- เกมที่ 3: โน้ตเพลงคริสต์มาส -->
+                <!-- เกมที่ 3 -->
                 <div id="musicGameBox" class="mini-panel hidden">
                     <p id="musicPrompt" class="panel-desc">กด "เริ่มทดสอบ" เพื่อเล่นโน้ตเพลง Jingle Bells ให้ครบตามลำดับ</p>
                     <div id="musicSheetBar" class="music-sheet">รอเริ่มเพลง...</div>
@@ -154,14 +218,14 @@
                     </div>
                 </div>
 
-                <!-- เกมที่ 4: กวาดหิมะเก็บดาว -->
+                <!-- เกมที่ 4 -->
                 <div id="glideGameBox" class="mini-panel hidden">
                     <p class="panel-desc">กวาดเมาส์เก็บดาวทองคำให้ครบ 12 ดวง และห้ามเมาส์โดนทุ่นหิมะแดง (พลาด 3 ครั้ง = แพ้!)</p>
                     <div id="glideDot" class="glide-dot hidden">⭐</div>
                     <div id="hazardDot" class="hazard-dot hidden">💣</div>
                 </div>
 
-                <!-- เกมที่ 5: จำลำดับเสียงและปุ่ม -->
+                <!-- เกมที่ 5 -->
                 <div id="memoryGameBox" class="mini-panel hidden">
                     <p id="memoryStatusText" class="panel-desc">กด "เริ่มทดสอบ" — ด่าน 1 จะสลับเสียงและไฟ 4 ครั้ง แล้วให้กดตาม (ผิด 3 ครั้ง = แพ้!)</p>
                     <div class="memory-pad" id="memoryPad">
@@ -172,41 +236,66 @@
                     </div>
                 </div>
 
-                <!-- เกมที่ 6: เกมทายเลข 1–50 -->
+                <!-- เกมที่ 6 -->
                 <div id="guessGameBox" class="mini-panel hidden">
                     <p class="panel-desc">ทายตัวเลขลับ 1–50 กด "เริ่มทดสอบ" แล้วกรอกตัวเลขที่ทาย (ทายผิดเกิน 5 ครั้ง = แพ้!)</p>
                     <div class="guess-controls">
-                        <input type="number" id="guessInput" class="guess-input" min="1" max="50" placeholder="1 - 50" disabled>
+                        <input type="number" id="guessInput" class="guess-input" min="1" max="50" placeholder="1 - 50" aria-label="เลขที่ทาย" disabled>
                         <button type="button" id="guessSubmitBtn" class="btn-primary" disabled>ทายผล</button>
                     </div>
                     <div id="guessHintBox" class="guess-hint">รอเริ่มเกมทายเลข...</div>
                 </div>
+
+                <!-- เกมที่ 7: ต้นคริสต์มาส 3D ขยับได้ หมุนได้ 360° ประดับไฟ -->
+                <div id="tree360GameBox" class="tree360-stage hidden">
+                    <div id="treeHudOverlay" class="tree360-hud">
+                        <span id="treeAngleBadge" class="tree-pill">🔄 มุมหมุน 0°</span>
+                        <span id="treeMissionBadge" class="tree-pill mission-pill">💡 กด "เริ่มทดสอบ" เพื่อเริ่มประดับไฟต้นไม้ 360°</span>
+                        <button type="button" id="collectOrnamentBtn" class="btn-primary tree-action-btn" disabled>✨ ติดตั้งไฟ</button>
+                    </div>
+
+                    <!-- พื้นที่แสดงโมเดล 3D -->
+                    <div id="rotatableTree" class="tree360-rig tree-canvas-mount"></div>
+
+                    <div class="tree360-controls">
+                        <div class="move-pad">
+                            <button type="button" class="btn-outline mini-ctl" data-move="left">◀ ซ้าย</button>
+                            <button type="button" class="btn-outline mini-ctl" data-move="up">▲ บน</button>
+                            <button type="button" class="btn-outline mini-ctl" data-move="down">▼ ล่าง</button>
+                            <button type="button" class="btn-outline mini-ctl" data-move="right">ขวา ▶</button>
+                        </div>
+                        <div class="rotate-pad">
+                            <button type="button" class="btn-outline mini-ctl" data-rot="-30">↺ -30°</button>
+                            <input type="range" id="treeAngleSlider" min="0" max="360" value="0" aria-label="หมุนต้นคริสต์มาส 360 องศา">
+                            <button type="button" class="btn-outline mini-ctl" data-rot="30">↻ +30°</button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <p id="gameResult" class="game-result"></p>
+            <p id="gameResult" class="game-result" role="status" aria-live="polite"></p>
         </section>
 
-        <!-- ฟังก์ชันที่ 4 & 5: แบบสอบถาม และ สมุดบันทึกสด -->
+        <!-- แบบสอบถาม และ สมุดบันทึกสด -->
         <div class="bottom-grid">
-            <section id="surveySection" class="card">
+            <section id="surveySection" class="card" aria-labelledby="surveyTitle">
                 <div class="section-header">
-                    <h2>📋 3. แบบสอบถามความพึงพอใจ</h2>
-                    <span class="section-tag">FEEDBACK</span>
+                    <h2 id="surveyTitle">📋 แบบสอบถามความพึงพอใจ</h2>
                 </div>
                 <form id="surveyForm" novalidate>
                     <div class="form-group">
-                        <label for="fullName">ชื่อ-นามสกุล:</label>
-                        <input type="text" id="fullName" placeholder="ระบุชื่อ-นามสกุล">
+                        <label for="fullName">ชื่อ-นามสกุล</label>
+                        <input type="text" id="fullName" placeholder="ระบุชื่อ-นามสกุล" autocomplete="name">
                     </div>
 
                     <div class="form-group">
-                        <label for="userEmail">อีเมล: <span class="req">*</span></label>
-                        <input type="email" id="userEmail" placeholder="example@email.com">
+                        <label for="userEmail">อีเมล <span class="req" aria-hidden="true">*</span></label>
+                        <input type="email" id="userEmail" placeholder="example@email.com" autocomplete="email">
                     </div>
 
                     <div class="form-group" id="ratingGroup">
-                        <label>ระดับความพึงพอใจ: <span class="req">*</span></label>
-                        <div class="radio-options">
+                        <span class="field-label" id="ratingLabel">ระดับความพึงพอใจ <span class="req" aria-hidden="true">*</span></span>
+                        <div class="radio-options" role="radiogroup" aria-labelledby="ratingLabel">
                             <label><input type="radio" name="satisfaction" value="ดีมาก"> ดีมาก</label>
                             <label><input type="radio" name="satisfaction" value="ปานกลาง"> ปานกลาง</label>
                             <label><input type="radio" name="satisfaction" value="ควรปรับปรุง"> ควรปรับปรุง</label>
@@ -214,30 +303,46 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="feedback">ข้อเสนอแนะเพิ่มเติม:</label>
+                        <label for="feedback">ข้อเสนอแนะเพิ่มเติม</label>
                         <textarea id="feedback" rows="3" placeholder="พิมพ์ข้อเสนอแนะหรือคำอวยพรคริสต์มาส..."></textarea>
                     </div>
 
-                    <p id="formError" class="error-text"></p>
+                    <p id="formError" class="error-text" role="alert"></p>
                     <button type="submit" class="btn-primary">ส่งแบบสอบถาม</button>
                 </form>
 
                 <div id="surveySummary" class="summary-box hidden"></div>
             </section>
 
-            <section id="notesSection" class="card">
+            <section id="notesSection" class="card" aria-labelledby="notesTitle">
                 <div class="section-header">
-                    <h2>📝 4. สมุดบันทึกด่วน (Live Notes)</h2>
-                    <span class="section-tag">GIFT NOTES</span>
+                    <h2 id="notesTitle">📝 สมุดบันทึกด่วน</h2>
                 </div>
                 <p class="sub-text">จดรายการของขวัญหรือโน้ตสั้นๆ (จำกัดไม่เกิน 200 ตัวอักษร)</p>
+                <label class="visually-hidden" for="liveNote">บันทึกของคุณ</label>
                 <textarea id="liveNote" rows="8" placeholder="พิมพ์โน้ตของคุณที่นี่..."></textarea>
-                <div id="charCounter" class="char-counter">พิมพ์ไปแล้ว: 0 / 200 ตัวอักษร</div>
+                <div id="charCounter" class="char-counter" aria-live="polite">พิมพ์ไปแล้ว: 0 / 200 ตัวอักษร</div>
             </section>
         </div>
 
     </main>
 
+    <footer class="site-footer">
+        <p>IT Gadget &amp; Fun Hub — Christmas Edition · สร้างด้วย HTML, CSS, JavaScript และ Three.js</p>
+    </footer>
+
+    <!-- ข้อความแจ้งเตือนสั้นๆ -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+        <p class="noscript-msg">เว็บไซต์นี้ต้องเปิดใช้งาน JavaScript จึงจะแสดงต้นคริสต์มาส 3D และมินิเกมได้</p>
+    </noscript>
+
+    <!-- Three.js r128 (โหลดจาก CDN หลัก ถ้าไม่ได้จะสลับไปใช้ CDN สำรองอัตโนมัติ) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        window.THREE || document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
